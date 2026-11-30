@@ -1,0 +1,5 @@
+#include "../src/synth.h"
+#include <iostream>
+#include <set>
+#define CHECK(x) do{if(!(x)){std::cerr<<"failed line "<<__LINE__<<'\n';return 1;}}while(0)
+int main(){using namespace audio;std::vector<int16_t> b(44100);std::set<std::vector<int16_t>> songs;for(int k=0;k<8;++k){Synth s;s.select(k);s.render(b.data(),b.size());CHECK(std::any_of(b.begin(),b.end(),[](auto x){return x!=0;}));songs.insert(b);}CHECK(songs.size()==8);std::set<std::vector<int16_t>> effects;for(int k=0;k<8;++k){Synth s;s.musicVolume=0;s.play(Effect(k));s.render(b.data(),b.size());CHECK(std::any_of(b.begin(),b.end(),[](auto x){return x!=0;}));effects.insert(b);s.render(b.data(),b.size());CHECK(std::all_of(b.begin(),b.end(),[](auto x){return x==0;}));}CHECK(effects.size()==8);Synth s;s.musicVolume=0;s.effectsVolume=0;s.play(Effect::Win);s.render(b.data(),b.size());CHECK(std::all_of(b.begin(),b.end(),[](auto x){return x==0;}));s.effectsVolume=100;for(int i=0;i<40;++i)s.play(Effect::Push);s.render(b.data(),b.size());CHECK(std::any_of(b.begin(),b.end(),[](auto x){return x!=0;}));std::cout<<"8 distinct music themes, 8 distinct effects, mute, decay and polyphony passed\n";}

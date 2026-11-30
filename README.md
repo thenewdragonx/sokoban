@@ -1,0 +1,65 @@
+# Sokoban 0.5.0
+C++20, Qt 6.11 Widgets, OpenGL/OpenGLWidgets, Multimedia. No external runtime libraries beyond Qt and platform dependencies.
+
+Build: `cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/Qt/6.11/platform`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`. Alternatively run Qt 6.11 qmake on Sokoban.pro and the platform make tool. Desktop CI inherited from 0.3.0. Mobile builds require matching Qt SDK and platform toolchains; not verified.
+
+Audio: eight original looping 16-note themes with bass and harmonics, eight synthesized effects, up to 32 concurrent effects, independent saved volumes, fade-out/in on theme changes. PCM generated on demand; no audio assets needed. Unsupported output format or missing device results in silence. Mono duplicated across output channels. No hotplug handling. Mutex-based mixer is not hard real-time.
+
+Graphics: eight distinct procedural surface motifs added to existing palette and animated character. Hybrid GLSL background and QPainter objects retained; full shader renderer and mobile verification remain outstanding. No raster assets. Controls: arrows/WASD, Space push toggle, Z undo, R restart, Enter next after victory, Escape menu, F11 fullscreen, mouse/touch-emulated swipe.
+
+Tests actually run: GCC C++20 game_test and audio_test passed; all three levels solvable; eight distinct themes/effects, mute, decay and polyphony checked. CMake configuration failed because Qt6Config.cmake is absent. GUI/audio device playback and CI not run.
+
+## 0.5.0
+100 deterministic distinct generated levels, 20 per category (1–5 boxes). Independent pushing lanes with random obstacles outside the guaranteed route; difficulty is structural, not calibrated by human play. The original three maps remain regression fixtures in tests only in part; the campaign is replaced. All generated solution witnesses replay successfully. BFS (uniform-cost search) and A* use a bounded state search; tested on the first 20 levels. Deadlock checks cover non-goal corners and blocked 2x2 squares, not all possible deadlocks. Records and completion flags are stored per level in QSettings; current level is retained, not the current board. Themes rotate when selecting or advancing levels. Fixed invalid HSV values and stale animation state on level load. Rendering remains hybrid OpenGL/QPainter. Qt GUI and mobile builds are not verified locally.
+
+Standalone tests: `g++ -std=c++20 -O2 tests/game_test.cpp -o game_test && ./game_test` and equivalent for audio_test.cpp. Both passed.
+
+## 0.6.0
+H — hint, P — automatic solution, C — cancel, Y — redo. Search runs on a C++20 jthread with cooperative cancellation. Sessions store board and undo/redo history in QSettings. Assisted wins do not update records. Reverse-push reachability detects static dead squares. Existing 100 levels retained for compatibility. Graphics remain hybrid. Qt GUI and mobile builds not verified. Autonomous game, audio and session tests passed with g++ C++20.
+
+## 0.7.0
+Level editor: Menu → Level editor. Select a brush and click a cell. Import/export single rectangular enclosed XSB or JSON {"version":1,"xsb":"..."}. Generate uses reverse pulls on a fixed four-box warehouse; Check runs bounded A* with cancellation; Play starts a custom level. Custom sessions are not persisted and do not affect campaign records. Hint arrow and three campaign milestones added. Modal dialogs and popup menus excluded from timer. Hybrid rendering retained. No Qt SDK available for GUI compilation; four standalone C++20 test suites passed, including 100 reverse-generated solution replays. Generator does not guarantee difficulty or unique layouts. No multi-level XSB support. Editor size follows imported or generated map.
+
+## 0.8.0 — мобильная адаптация
+- Android/iOS: полноэкранный режим, запрос OpenGL ES 2.0, обработка QTouchEvent, свайпы и виртуальная панель направления (один ход при отпускании). Безопасные области QWindow::safeAreaMargins, масштабирование с дополнительной полосой управления.
+- При уходе в фон: отмена поиска, остановка таймера, приостановка QAudioSink, синхронизация QSettings. При возврате — возобновление. Пользовательская партия сохраняется отдельно, включая исходный XSB.
+- Редактор: изменение размеров до 40×40, кнопки в три колонки. Генератор добавляет случайные внутренние стены; обратный маршрут гарантирует решение, но сложность не гарантируется.
+- CI: добавлены экспериментальные задания Android arm64 и iOS simulator. Версии SDK/NDK и доступность пакетов Qt необходимо проверить по журналам Actions. Подпись iOS и публикация не настроены.
+- Проверено локально: пять автономных тестов C++20 (game, audio, session, editor, touch), включая 100 кампаний и 100 seed генератора. Qt SDK отсутствует, сборка приложения и мобильные задания не запускались. Полностью шейдерная графика, импорт коллекций XSB, сложные взаимозависимые лабиринты, полноценная система наград и проверка реальных устройств остаются открытыми.
+
+## 0.9.0 — оптимизация (предрелизная версия)
+- BFS/A*: обратная достижимость вычисляется один раз на поиск; очередь хранит индексы, маршрут восстанавливается по родителям. История игры не используется в поиске.
+- Кэш трёх типов плиток с учётом темы, масштаба и DPR (до 512 пикселей на плитку); проверка тупика кэшируется по геометрии и ящикам.
+- Таймер 50 мс в покое, 16 мс при анимации; периодическое сохранение раз в 15 секунд вместо каждой секунды (сохранение при ходе и уходе в фон сохранено).
+- Аудио: резервирование 32 голосов, чтение громкости один раз на блок. Мьютекс сохранён.
+- Стресс-тест: четыре параллельных решателя, параллельные управление и рендеринг синтезатора.
+- Все шесть автономных тестов G++ C++20 прошли. Qt SDK отсутствует, сборка GUI и мобильных приложений не проверена. Производительность GPU, батарея и отсутствие гонок не подтверждены измерениями. Полностью шейдерная графика, сложные взаимозависимые лабиринты, коллекции XSB и расширенные награды остаются незавершёнными. CI пяти платформ сохранён, не запускался.
+
+## 0.9.1 (incremental development)
+- XSB collections separated by blank lines or semicolon comments, up to 500 closed rectangular boards; editor selects one board. Existing JSON and single-level export retained.
+- Campaign achievements at 25, 50 and 75 completed levels in addition to existing milestones.
+- Solver avoids allocating undo history for search moves.
+- `cmake -S . -B core -DSOKOBAN_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Release`, `cmake --build core`, `ctest --test-dir core --output-on-failure`, `./core/benchmark`.
+- Seven CTest tests passed locally; benchmark BFS 0.796 ms, A* 0.226 ms for 20 introductory levels (116 moves each, single run). ThreadSanitizer stress test passed locally. CI adds a sanitizer job and desktop build artifacts; remote jobs not executed.
+- Qt SDK absent; full GUI build blocked. Hybrid QPainter/OpenGL rendering, advanced interdependent maze generation and mobile verification remain unfinished. This is not a stable release.
+
+## 0.9.2
+Новый Objects renderer: GLSL 1.x / ES 2.0, плитки, цели, ящики и составной персонаж с интерполяцией. QPainter остаётся для интерфейса и резервного пути. Внешний вид шейдерных объектов отличается от прежних; проверка на GPU не выполнена. Генератор complexLevel выбирает из 32 кандидатов по числу смещённых ящиков и длине обратного маршрута; сложность и взаимозависимость не гарантированы. Редактор заменяет прежнего персонажа при установке нового. CTest 8/8, Qt SDK отсутствует. См. reports/validation.md.
+
+## 0.9.3
+Expert button selects a reverse-generated board with an A* route of at least 30 moves, a box moved on both axes, and a return to a previously moved box. Search is bounded and may fail; this is a route-based criterion, not proof that every solution requires interleaving. Expert generation runs synchronously in the editor. Shader worker restores shoes, eyes, shadow and pushing arms; UI and fallback remain QPainter. Added Qt offscreen framebuffer and JSON smoke test (not run locally; Qt SDK missing). CI adds three sanitizer configurations and Linux Xvfb. Mobile builds remain unverified. See reports for actual results.
+
+## 0.9.4
+Expert and Certified editor operations run in a cancellable jthread. Certified uses exhaustive labeled-box search forbidding return to a previously pushed box; only Impossible certifies mandatory interleaving. Search budget may prevent certification; seed 42 hit the limit in testing. This does not prove geometric dependence of every pair of boxes. Joystick repeats while held. Desktop CPack ZIP deployment and mobile CI artifact collection are configured but untested. iOS artifact is an unsigned simulator bundle, not an IPA. Qt integration now requests desktop and ES contexts and exercises all themes. Qt SDK unavailable locally; no GPU or mobile validation. Core tests 10/10 passed. See reports.
+
+## 0.9.5 — release candidate development
+Restricted search now collapses walking into connected reachable regions and expands pushes only. Certified mode uses a verified two-box template and four reflections, re-solving and re-certifying every variant (38 shortest moves). This is not an unlimited generator of distinct layouts. Expert and Generate modes remain available. Editor prevents concurrent mutations while a worker runs; touch release clears held movement even with no points, and modal dialogs suppress joystick repeats. Shader blending preserves framebuffer alpha. Qt integration adds certified XSB/JSON round trips. CI requests Android APK explicitly and checks desktop artifact existence. No Qt SDK or remote CI available; GPU, mobile and packages remain unverified. See reports for current test results.
+
+## 0.9.6 (pre-RC1)
+Compact phase mask (up to 64 boxes), shared immutable visited keys and explicit stored-state limit. Certified editor chooses 2–6 total boxes; variants mutate the original geometry and recheck shortest route and phase proof. Additional boxes are already solved in isolated cells: this is not a generator of 3–6 mutually dependent boxes. Some seeds may exhaust the generation budget. See reports for actual tests and remaining limitations. Qt integration extended to cover variant JSON round trips; Qt SDK unavailable locally. Existing five-platform CI and packaging retained, not executed.
+
+## 0.9.7
+Active extra boxes replace isolated solved boxes. Verified seed 0 for 2–4 boxes; 5–6 remain unverified. The restricted search supports a per-box restriction mask and a byte budget for persistent PMR allocations (not total process memory). See reports/validation.md for limitations and actual tests. No Qt SDK available; no GUI or package validation.
+
+## 0.9.8 (development snapshot)
+A* uses compact sorted coordinate keys and PMR budget for persistent search containers. Optional fifth argument to solve sets bytes (default 64 MiB). Temporary reverse reachability and output path are outside this budget. allBoxPhaseStatus tests each physical box separately; Impossible is meaningful only with an independently verified solution. Existing templates fail the stronger criterion. Five/six active boxes and independent maze generation remain unresolved. Editor allows explicit box count; multi-touch cancels joystick. Qt SDK unavailable, so GUI and five platform builds remain unverified. See reports/validation.md and current logs.

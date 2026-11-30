@@ -1,0 +1,5 @@
+#pragma once
+#include "game.h"
+#include <sstream>
+inline std::string saveSession(const Game& g){std::ostringstream o;auto write=[&](const Game::State& s){o<<s.player.first<<' '<<s.player.second<<' '<<s.moves<<' '<<s.pushes;for(auto [x,y]:s.boxes)o<<' '<<x<<' '<<y;o<<'\n';};o<<g.history.size()<<' '<<g.future.size()<<'\n';write(g.state);for(auto& s:g.history)write(s);for(auto& s:g.future)write(s);return o.str();}
+inline bool restoreSession(Game& g,const std::string& data){std::istringstream in(data);size_t h,f;if(!(in>>h>>f)||h>100000||f>100000)return false;Game copy=g;auto read=[&](Game::State& s){s.boxes.clear();if(!(in>>s.player.first>>s.player.second>>s.moves>>s.pushes)||g.wall(s.player)||s.moves<0||s.pushes<0||s.pushes>s.moves)return false;for(size_t i=0;i<g.goals.size();++i){Game::P p;if(!(in>>p.first>>p.second)||g.wall(p)||p==s.player||!s.boxes.insert(p).second)return false;}return true;};if(!read(copy.state))return false;copy.history.resize(h);copy.future.resize(f);for(auto& s:copy.history)if(!read(s))return false;for(auto& s:copy.future)if(!read(s))return false;in>>std::ws;if(!in.eof())return false;g=std::move(copy);return true;}
