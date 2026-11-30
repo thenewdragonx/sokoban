@@ -63,3 +63,6 @@ Active extra boxes replace isolated solved boxes. Verified seed 0 for 2–4 boxe
 
 ## 0.9.8 (development snapshot)
 A* uses compact sorted coordinate keys and PMR budget for persistent search containers. Optional fifth argument to solve sets bytes (default 64 MiB). Temporary reverse reachability and output path are outside this budget. allBoxPhaseStatus tests each physical box separately; Impossible is meaningful only with an independently verified solution. Existing templates fail the stronger criterion. Five/six active boxes and independent maze generation remain unresolved. Editor allows explicit box count; multi-touch cancels joystick. Qt SDK unavailable, so GUI and five platform builds remain unverified. See reports/validation.md and current logs.
+
+## 0.9.8-hotfix
+Fixed QPainter::drawLine argument count in Castle motif, and misleading indentation in Backdrop and Objects initialization. The brick seam keeps the original horizontal offset selection. Core-only CTest: 12/12, 1.79 s (reports/hotfix-ctest.txt). Qt/MinGW compilation was not performed here; earlier sanitizer logs are from 0.9.8, not this hotfix. The long-line diagnostic in editor.h remains informational.
