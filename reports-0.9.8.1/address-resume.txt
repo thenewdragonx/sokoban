@@ -1,0 +1,62 @@
+[  7%] Built target threadcompat_test
+[ 14%] Built target budget_test
+[ 21%] Built target benchmark
+[ 28%] Built target collection_test
+[ 35%] Built target variant_test
+[ 42%] Built target certified_test
+[ 46%] Building CXX object CMakeFiles/expert_test.dir/tests/expert_test.cpp.o
+[ 50%] Building CXX object CMakeFiles/complex_test.dir/tests/complex_test.cpp.o
+[ 53%] Building CXX object CMakeFiles/stress_test.dir/tests/stress_test.cpp.o
+[ 57%] Linking CXX executable complex_test
+[ 57%] Built target complex_test
+[ 60%] Building CXX object CMakeFiles/touch_test.dir/tests/touch_test.cpp.o
+[ 64%] Linking CXX executable touch_test
+[ 64%] Built target touch_test
+[ 67%] Building CXX object CMakeFiles/editor_test.dir/tests/editor_test.cpp.o
+[ 71%] Linking CXX executable expert_test
+[ 71%] Built target expert_test
+[ 75%] Building CXX object CMakeFiles/game_test.dir/tests/game_test.cpp.o
+[ 78%] Linking CXX executable game_test
+[ 78%] Built target game_test
+[ 82%] Building CXX object CMakeFiles/session_test.dir/tests/session_test.cpp.o
+[ 85%] Linking CXX executable stress_test
+[ 85%] Built target stress_test
+[ 89%] Building CXX object CMakeFiles/audio_test.dir/tests/audio_test.cpp.o
+[ 92%] Linking CXX executable editor_test
+[ 92%] Built target editor_test
+[ 96%] Linking CXX executable audio_test
+[ 96%] Built target audio_test
+[100%] Linking CXX executable session_test
+[100%] Built target session_test
+Internal ctest changing into directory: /tmp/soko981-address
+Test project /tmp/soko981-address
+      Start  1: threadcompat_rules
+ 1/13 Test  #1: threadcompat_rules ...............   Passed    0.03 sec
+      Start  2: search_budget
+ 2/13 Test  #2: search_budget ....................   Passed    0.02 sec
+      Start  3: collection_rules
+ 3/13 Test  #3: collection_rules .................   Passed    0.01 sec
+      Start  4: certified_variants
+ 4/13 Test  #4: certified_variants ...............   Passed    5.65 sec
+      Start  5: certified_rules
+ 5/13 Test  #5: certified_rules ..................   Passed    0.04 sec
+      Start  6: expert_generation
+ 6/13 Test  #6: expert_generation ................   Passed    1.57 sec
+      Start  7: complex_generation
+ 7/13 Test  #7: complex_generation ...............   Passed    0.21 sec
+      Start  8: concurrent_stress
+ 8/13 Test  #8: concurrent_stress ................   Passed    0.09 sec
+      Start  9: touch_direction
+ 9/13 Test  #9: touch_direction ..................   Passed    0.01 sec
+      Start 10: editor_rules
+10/13 Test #10: editor_rules .....................   Passed    0.03 sec
+      Start 11: game_rules
+11/13 Test #11: game_rules .......................   Passed    0.02 sec
+      Start 12: session_rules
+12/13 Test #12: session_rules ....................   Passed    0.01 sec
+      Start 13: audio_synthesis
+13/13 Test #13: audio_synthesis ..................   Passed    0.16 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   7.84 sec

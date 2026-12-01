@@ -76,3 +76,11 @@ Windows and Android CI request a 6.11 patch version through aqt's version spec;
 this is not a retry of a failed download. Python 3.12 is explicitly selected.
 Linux/macOS/iOS retain 6.11.2. Remote SDK availability remains unverified.
 See reports/validation.md for current results; reports-0.9.8-hotfix is historical.
+
+## 0.9.8.2
+- CMake/qmake version 0.9.8.2; explicit CPack package version and filename.
+- iOS CMake excludes static multimedia backend plugins (PCM QAudioSink retained); qmake excludes ffmpegmediaplugin. Actual link and audio output require Apple SDK verification.
+- iOS simulator ARM64 and binary architecture verification in CI.
+- Windows/Android query available Qt 6.11 patch versions, architecture and Multimedia before installation. Python 3.12 is CI tooling only. No change to application dependencies.
+- CI logs commit and project version. Replace the hidden `.github` directory when updating the repository.
+- See reports/validation.md for actual test outcomes and limitations. Previous expert generator limitations remain.

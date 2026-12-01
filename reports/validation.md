@@ -1,3 +1,4 @@
-# 0.9.8.1 validation
-Base: Sokoban-0.9.8-hotfix.zip. Reviewed logs_125492441957.zip: Windows XML/checksum failure, Android version lookup failure, Apple missing jthread/stop_token. Prior Linux 14/14 is historical.
-Current GCC Release: 13/13, 1.80 s. ASan 13/13 (7.84 s), UBSan 13/13 (5.34 s), TSan 13/13 (19.87 s). Initial sanitizer build timed out; resumed builds and full CTest completed. Qt configuration failed (Qt6Config.cmake missing). No remote CI execution, qmake build, Apple libc++ build or packaging verified. CI wildcard selection is not guaranteed to fix repository/network errors. Existing generator limitations remain.
+# 0.9.8.2
+Release: 13/13, 1.78 s. UBSan Debug: 13/13, 24.72 s.
+ASan and TSan Debug: 12/13 passed in the recorded parallel run; certified_variants did not finish within the execution window. No full pass claimed. Separate retries also interrupted by execution limit.
+Qt SDK absent locally; iOS, Android, Windows and desktop Qt builds not executed. CI YAML parsed, shell syntax checked. Previous reports preserved separately.

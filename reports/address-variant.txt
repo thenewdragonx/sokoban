@@ -1,0 +1,3 @@
+Internal ctest changing into directory: /tmp/s82-address
+Test project /tmp/s82-address
+    Start 4: certified_variants

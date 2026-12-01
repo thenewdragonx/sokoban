@@ -1,0 +1,3 @@
+Internal ctest changing into directory: /tmp/s82-thread
+Test project /tmp/s82-thread
+    Start 4: certified_variants

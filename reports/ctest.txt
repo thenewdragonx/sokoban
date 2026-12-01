@@ -1,5 +1,5 @@
-Internal ctest changing into directory: /tmp/soko981
-Test project /tmp/soko981
+Internal ctest changing into directory: /tmp/s82-release
+Test project /tmp/s82-release
       Start  1: threadcompat_rules
  1/13 Test  #1: threadcompat_rules ...............   Passed    0.00 sec
       Start  2: search_budget
@@ -7,15 +7,15 @@ Test project /tmp/soko981
       Start  3: collection_rules
  3/13 Test  #3: collection_rules .................   Passed    0.00 sec
       Start  4: certified_variants
- 4/13 Test  #4: certified_variants ...............   Passed    1.10 sec
+ 4/13 Test  #4: certified_variants ...............   Passed    1.16 sec
       Start  5: certified_rules
  5/13 Test  #5: certified_rules ..................   Passed    0.01 sec
       Start  6: expert_generation
- 6/13 Test  #6: expert_generation ................   Passed    0.47 sec
+ 6/13 Test  #6: expert_generation ................   Passed    0.36 sec
       Start  7: complex_generation
  7/13 Test  #7: complex_generation ...............   Passed    0.05 sec
       Start  8: concurrent_stress
- 8/13 Test  #8: concurrent_stress ................   Passed    0.05 sec
+ 8/13 Test  #8: concurrent_stress ................   Passed    0.06 sec
       Start  9: touch_direction
  9/13 Test  #9: touch_direction ..................   Passed    0.00 sec
       Start 10: editor_rules
@@ -29,4 +29,4 @@ Test project /tmp/soko981
 
 100% tests passed, 0 tests failed out of 13
 
-Total Test time (real) =   1.80 sec
+Total Test time (real) =   1.78 sec
