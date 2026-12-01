@@ -1,0 +1,6 @@
+address stress exit=0
+address budget exit=0
+undefined stress exit=0
+undefined budget exit=0
+thread stress exit=0
+thread budget exit=0

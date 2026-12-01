@@ -1,7 +1,9 @@
 #pragma once
+#include "threadcompat.h"
+
 #include "game.h"
 #include <queue>
-#include <stop_token>
+
 #include <map>
 #include <optional>
 #include <cstdlib>
@@ -21,7 +23,7 @@ class SearchBudget : public std::pmr::memory_resource {
 public: explicit SearchBudget(size_t bytes):remaining(bytes){}
 };
 // Compact keys use sorted box coordinates, without copying Game history or tree nodes.
-inline SolveResult solve(const Game& g,bool astar=true,size_t limit=100000,std::stop_token stop={},size_t maxBytes=64*1024*1024){try{
+inline SolveResult solve(const Game& g,bool astar=true,size_t limit=100000,soko::stop_token stop={},size_t maxBytes=64*1024*1024){try{
  using P=Game::P;using Key=std::pair<P,std::pmr::vector<P>>;
  struct Node{const Key* key;size_t parent,depth;char move;};
  struct Entry{size_t priority,index;bool operator<(const Entry& o)const{return priority>o.priority||(priority==o.priority&&index>o.index);}};

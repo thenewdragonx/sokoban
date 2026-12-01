@@ -66,3 +66,13 @@ A* uses compact sorted coordinate keys and PMR budget for persistent search cont
 
 ## 0.9.8-hotfix
 Fixed QPainter::drawLine argument count in Castle motif, and misleading indentation in Backdrop and Objects initialization. The brick seam keeps the original horizontal offset selection. Core-only CTest: 12/12, 1.79 s (reports/hotfix-ctest.txt). Qt/MinGW compilation was not performed here; earlier sanitizer logs are from 0.9.8, not this hotfix. The long-line diagnostic in editor.h remains informational.
+
+## 0.9.8.1 portability hotfix
+
+All project uses of jthread/stop_token/stop_source now use the C++20-only
+`soko` compatibility module. Cancellation is cooperative; thread ownership
+must not be manipulated concurrently, and a worker must not destroy itself.
+Windows and Android CI request a 6.11 patch version through aqt's version spec;
+this is not a retry of a failed download. Python 3.12 is explicitly selected.
+Linux/macOS/iOS retain 6.11.2. Remote SDK availability remains unverified.
+See reports/validation.md for current results; reports-0.9.8-hotfix is historical.

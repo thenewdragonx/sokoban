@@ -10,3 +10,6 @@ HEADERS += src/editor.h src/editorcore.h
 
 HEADERS += src/touchcore.h
 HEADERS += src/objects.h
+
+HEADERS += src/threadcompat.h
+VERSION = 0.9.8.1

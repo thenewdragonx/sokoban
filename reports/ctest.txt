@@ -1,30 +1,32 @@
-Internal ctest changing into directory: /tmp/soko98
-Test project /tmp/soko98
-      Start  1: search_budget
- 1/12 Test  #1: search_budget ....................   Passed    0.00 sec
-      Start  2: collection_rules
- 2/12 Test  #2: collection_rules .................   Passed    0.00 sec
-      Start  3: certified_variants
- 3/12 Test  #3: certified_variants ...............   Passed    1.14 sec
-      Start  4: certified_rules
- 4/12 Test  #4: certified_rules ..................   Passed    0.01 sec
-      Start  5: expert_generation
- 5/12 Test  #5: expert_generation ................   Passed    0.38 sec
-      Start  6: complex_generation
- 6/12 Test  #6: complex_generation ...............   Passed    0.04 sec
-      Start  7: concurrent_stress
- 7/12 Test  #7: concurrent_stress ................   Passed    0.05 sec
-      Start  8: touch_direction
- 8/12 Test  #8: touch_direction ..................   Passed    0.00 sec
-      Start  9: editor_rules
- 9/12 Test  #9: editor_rules .....................   Passed    0.01 sec
-      Start 10: game_rules
-10/12 Test #10: game_rules .......................   Passed    0.00 sec
-      Start 11: session_rules
-11/12 Test #11: session_rules ....................   Passed    0.00 sec
-      Start 12: audio_synthesis
-12/12 Test #12: audio_synthesis ..................   Passed    0.10 sec
+Internal ctest changing into directory: /tmp/soko981
+Test project /tmp/soko981
+      Start  1: threadcompat_rules
+ 1/13 Test  #1: threadcompat_rules ...............   Passed    0.00 sec
+      Start  2: search_budget
+ 2/13 Test  #2: search_budget ....................   Passed    0.00 sec
+      Start  3: collection_rules
+ 3/13 Test  #3: collection_rules .................   Passed    0.00 sec
+      Start  4: certified_variants
+ 4/13 Test  #4: certified_variants ...............   Passed    1.10 sec
+      Start  5: certified_rules
+ 5/13 Test  #5: certified_rules ..................   Passed    0.01 sec
+      Start  6: expert_generation
+ 6/13 Test  #6: expert_generation ................   Passed    0.47 sec
+      Start  7: complex_generation
+ 7/13 Test  #7: complex_generation ...............   Passed    0.05 sec
+      Start  8: concurrent_stress
+ 8/13 Test  #8: concurrent_stress ................   Passed    0.05 sec
+      Start  9: touch_direction
+ 9/13 Test  #9: touch_direction ..................   Passed    0.00 sec
+      Start 10: editor_rules
+10/13 Test #10: editor_rules .....................   Passed    0.01 sec
+      Start 11: game_rules
+11/13 Test #11: game_rules .......................   Passed    0.00 sec
+      Start 12: session_rules
+12/13 Test #12: session_rules ....................   Passed    0.00 sec
+      Start 13: audio_synthesis
+13/13 Test #13: audio_synthesis ..................   Passed    0.10 sec
 
-100% tests passed, 0 tests failed out of 12
+100% tests passed, 0 tests failed out of 13
 
-Total Test time (real) =   1.75 sec
+Total Test time (real) =   1.80 sec

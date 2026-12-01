@@ -1,4 +1,6 @@
 #pragma once
+#include "threadcompat.h"
+
 #include "solver.h"
 #include <sstream>
 #include <tuple>
@@ -25,7 +27,7 @@ inline std::vector<Game> parseXsbCollection(const std::string& text){
 inline GeneratedLevel complexLevel(unsigned seed){GeneratedLevel best;int score=-1;for(unsigned i=0;i<32;++i){auto l=mazeLevel(seed+i*7919u);Game g;g.load(l.rows);int displaced=0;for(auto b:g.state.boxes)displaced+=!g.goals.contains(b);if(g.won())continue;int value=displaced*100+int(l.solution.size());if(value>score){score=value;best=std::move(l);}}if(score<0)throw std::runtime_error("Generation failed");return best;}
 
 // Certified expert candidate: exact shortest route, not reverse-walk length.
-inline GeneratedLevel expertLevel(unsigned seed, size_t minimum=30, std::stop_token stop={}){
+inline GeneratedLevel expertLevel(unsigned seed, size_t minimum=30, soko::stop_token stop={}){
  for(unsigned i=0;i<64;++i){if(stop.stop_requested())throw std::runtime_error("Cancelled");auto l=complexLevel(seed+i*104729u);Game g;g.load(l.rows);auto r=solve(g,true,30000,stop);if(r.status!=SolveResult::Solved||r.path.size()<minimum)continue;
  // Require a box to be pushed in two axes and a switch back to a previously pushed box.
  std::map<Game::P,int> ids;int n=0;for(auto b:g.state.boxes)ids[b]=n++;std::vector<int> axes(n);std::set<int> finished;int last=-1;bool revisit=false;
@@ -37,7 +39,7 @@ inline GeneratedLevel expertLevel(unsigned seed, size_t minimum=30, std::stop_to
 // Exhaustive search restricted to pushing each physical box in one contiguous phase.
 // Impossible proves that every solution must revisit a previously pushed box.
 // Budget for persistent search allocations; temporary flood-fill storage is separate.
-inline SolveResult::Status singlePhaseStatus(Game g,size_t limit=200000,std::stop_token stop={},size_t maxStored=200000,size_t maxBytes=64*1024*1024,uint64_t restricted=~uint64_t{0}){try{
+inline SolveResult::Status singlePhaseStatus(Game g,size_t limit=200000,soko::stop_token stop={},size_t maxStored=200000,size_t maxBytes=64*1024*1024,uint64_t restricted=~uint64_t{0}){try{
  using P=Game::P; using Key=std::tuple<P,std::pmr::vector<P>,int,uint64_t>;
  if(g.state.boxes.size()>64||maxStored==0)return SolveResult::Limit;
  const P dirs[]={{1,0},{-1,0},{0,1},{0,-1}};
@@ -61,7 +63,7 @@ inline SolveResult::Status singlePhaseStatus(Game g,size_t limit=200000,std::sto
  }catch(const std::bad_alloc&){return SolveResult::Limit;}
 }
 // A verified seed template, diversified by reflections. Recheck every result.
-inline GeneratedLevel certifiedLevel(unsigned seed,std::stop_token stop={}){
+inline GeneratedLevel certifiedLevel(unsigned seed,soko::stop_token stop={}){
  if(stop.stop_requested())throw std::runtime_error("Cancelled");
  GeneratedLevel l{{"########","#  #   #","#    # #","# $  @ #","# ## #$#","# .   .#","########"},"",2};
  if(seed&1)for(auto& row:l.rows)std::reverse(row.begin(),row.end());
@@ -73,7 +75,7 @@ inline GeneratedLevel certifiedLevel(unsigned seed,std::stop_token stop={}){
 
 // Vary geometry; extra boxes start off goals in accessible lanes.
 // Certification proves at least one repeated box phase, not dependence of every box.
-inline GeneratedLevel certifiedVariant(unsigned seed,int count,std::stop_token stop={}){
+inline GeneratedLevel certifiedVariant(unsigned seed,int count,soko::stop_token stop={}){
  if(count<2||count>6)throw std::invalid_argument("Box count must be 2..6");
  auto base=certifiedLevel(0,stop);std::mt19937 rng(seed);
  for(int attempt=0;attempt<32;++attempt){
@@ -95,7 +97,7 @@ inline GeneratedLevel certifiedVariant(unsigned seed,int count,std::stop_token s
 }
 
 // Every box must be revisited individually: restricting just that box must exhaust search.
-inline SolveResult::Status allBoxPhaseStatus(const Game& g,size_t limit=200000,std::stop_token stop={},size_t bytes=64*1024*1024){
+inline SolveResult::Status allBoxPhaseStatus(const Game& g,size_t limit=200000,soko::stop_token stop={},size_t bytes=64*1024*1024){
  if(g.state.boxes.size()>64)return SolveResult::Limit;
  for(size_t i=0;i<g.state.boxes.size();++i){auto r=singlePhaseStatus(g,limit,stop,limit,bytes,uint64_t{1}<<i);if(r!=SolveResult::Impossible)return r;}return SolveResult::Impossible;
 }
