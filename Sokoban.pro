@@ -12,6 +12,6 @@ HEADERS += src/touchcore.h
 HEADERS += src/objects.h
 
 HEADERS += src/threadcompat.h
-VERSION = 0.9.8.2
+VERSION = 0.9.8.3
 
 ios: QTPLUGIN -= ffmpegmediaplugin

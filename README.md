@@ -84,3 +84,6 @@ See reports/validation.md for current results; reports-0.9.8-hotfix is historica
 - Windows/Android query available Qt 6.11 patch versions, architecture and Multimedia before installation. Python 3.12 is CI tooling only. No change to application dependencies.
 - CI logs commit and project version. Replace the hidden `.github` directory when updating the repository.
 - See reports/validation.md for actual test outcomes and limitations. Previous expert generator limitations remain.
+
+## 0.9.8.3
+CI: separate ARM64 device/simulator jobs; validate Mach-O platform with vtool before linking. Both jobs currently install the same Qt iOS package; a device-only SDK will fail simulator preflight explicitly. Supply a compatible simulator SDK to enable that job. SDK discovery uses unfiltered version listings and retries metadata queries on three mirrors; installation uses the selected mirror via aqt-args. Live mirror and action compatibility are not verified locally. No checksum bypass. Linux/macOS build configuration and CPack retained. Application sources and tests unchanged. Release 13/13 (1.77 s). Sanitizer builds interrupted by execution time limit; partial CTest results in reports (missing executables are Not Run). No remote jobs or Apple tools executed locally.

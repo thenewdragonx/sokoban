@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Sokoban VERSION 0.9.8.2 LANGUAGES CXX)
+project(Sokoban VERSION 0.9.8.3 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(SOKOBAN_CORE_ONLY "Build autonomous tests without Qt" OFF)
