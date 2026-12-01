@@ -1,4 +1,4 @@
-name: Sokoban 0.9.8.2 - Qt 6.11 build
+name: Sokoban 0.9.8.3 - Qt 6.11 build
 on: [push, pull_request, workflow_dispatch]
 jobs:
   core-sanitizers:
@@ -12,7 +12,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.2 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.3 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - run: cmake -S . -B core -DSOKOBAN_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=${{ matrix.sanitizer }} -g"
       - run: cmake --build core --parallel 2
@@ -34,7 +34,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.2 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.3 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
@@ -49,6 +49,7 @@ jobs:
         with:
           version: ${{ matrix.os == 'windows-2022' && steps.sdk.outputs.version || '6.11.2' }}
           arch: ${{ matrix.arch }}
+          aqt-args: ${{ runner.os == 'Windows' && format('--base {0}', steps.sdk.outputs.mirror) || '' }}
           aqtversion: '==3.3.*'
           setup-python: false
           modules: qtmultimedia
@@ -75,7 +76,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.2 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.3 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-java@v4
         with:
@@ -91,6 +92,7 @@ jobs:
         with:
           version: ${{ steps.sdk.outputs.version }}
           setup-python: false
+          aqt-args: --base ${{ steps.sdk.outputs.mirror }}
           target: android
           host: linux
           arch: android_arm64_v8a
@@ -107,12 +109,22 @@ jobs:
           if-no-files-found: error
   ios:
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sdk: iphoneos
+            platform: IOS
+            label: device
+          - sdk: iphonesimulator
+            platform: IOSSIMULATOR
+            label: simulator
     steps:
       - uses: actions/checkout@v4
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.2 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.3 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
@@ -125,17 +137,21 @@ jobs:
           host: mac
           arch: ios
           modules: qtmultimedia
-      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphonesimulator -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO -DBUILD_TESTING=OFF'
+      - name: Verify Qt target platform
+        shell: bash
+        run: bash ci/check-ios-sdk.sh "$QT_ROOT_DIR" '${{ matrix.platform }}'
+      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=${{ matrix.sdk }} -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO -DBUILD_TESTING=OFF'
       - run: cmake --build build --config Release
       - run: xcrun simctl list devices available
-      - name: Verify simulator binary
+      - name: Verify target binary
         run: |
           app=$(find build -name Sokoban.app -type d | head -1)
           test -n "$app"
           lipo -verify_arch arm64 "$app/Sokoban"
-          xcrun vtool -show-build "$app/Sokoban"
+          xcrun vtool -show-build "$app/Sokoban" | tee /tmp/sokoban-platform.txt
+          grep -Eq "platform[[:space:]]+${{ matrix.platform }}([[:space:]]|$)" /tmp/sokoban-platform.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Sokoban-ios-simulator
+          name: Sokoban-ios-${{ matrix.label }}
           path: build/**/*.app/**
           if-no-files-found: error
