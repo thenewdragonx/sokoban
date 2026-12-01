@@ -7,46 +7,41 @@
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
 -- Found Threads: TRUE
--- Configuring done (0.5s)
+-- Configuring done (0.6s)
 -- Generating done (0.0s)
--- Build files have been written to: /tmp/soko984-thread
-[  3%] Building CXX object CMakeFiles/benchmark.dir/tests/benchmark.cpp.o
-[  7%] Building CXX object CMakeFiles/budget_test.dir/tests/budget_test.cpp.o
-[ 10%] Building CXX object CMakeFiles/threadcompat_test.dir/tests/threadcompat_test.cpp.o
+-- Build files have been written to: /tmp/s85-thread
+[  3%] Building CXX object CMakeFiles/budget_test.dir/tests/budget_test.cpp.o
+[  7%] Building CXX object CMakeFiles/threadcompat_test.dir/tests/threadcompat_test.cpp.o
+[ 10%] Building CXX object CMakeFiles/benchmark.dir/tests/benchmark.cpp.o
 [ 14%] Linking CXX executable threadcompat_test
 [ 14%] Built target threadcompat_test
 [ 17%] Building CXX object CMakeFiles/collection_test.dir/tests/collection_test.cpp.o
 [ 21%] Linking CXX executable benchmark
 [ 21%] Built target benchmark
-[ 25%] Linking CXX executable budget_test
-[ 28%] Building CXX object CMakeFiles/variant_test.dir/tests/variant_test.cpp.o
+[ 25%] Building CXX object CMakeFiles/variant_test.dir/tests/variant_test.cpp.o
+[ 28%] Linking CXX executable budget_test
 [ 28%] Built target budget_test
 [ 32%] Building CXX object CMakeFiles/certified_test.dir/tests/certified_test.cpp.o
 [ 35%] Linking CXX executable collection_test
 [ 35%] Built target collection_test
 [ 39%] Building CXX object CMakeFiles/expert_test.dir/tests/expert_test.cpp.o
-[ 42%] Linking CXX executable certified_test
-[ 42%] Built target certified_test
+[ 42%] Linking CXX executable variant_test
+[ 42%] Built target variant_test
 [ 46%] Building CXX object CMakeFiles/complex_test.dir/tests/complex_test.cpp.o
-[ 50%] Linking CXX executable variant_test
-[ 50%] Built target variant_test
+[ 50%] Linking CXX executable certified_test
+[ 50%] Built target certified_test
 [ 53%] Building CXX object CMakeFiles/stress_test.dir/tests/stress_test.cpp.o
 [ 57%] Linking CXX executable expert_test
 [ 57%] Built target expert_test
 [ 60%] Building CXX object CMakeFiles/touch_test.dir/tests/touch_test.cpp.o
-[ 64%] Linking CXX executable complex_test
-[ 64%] Built target complex_test
+[ 64%] Linking CXX executable touch_test
+[ 64%] Built target touch_test
 [ 67%] Building CXX object CMakeFiles/editor_test.dir/tests/editor_test.cpp.o
-[ 71%] Linking CXX executable touch_test
-[ 71%] Built target touch_test
+[ 71%] Linking CXX executable complex_test
+[ 71%] Built target complex_test
 [ 75%] Building CXX object CMakeFiles/game_test.dir/tests/game_test.cpp.o
-[ 78%] Linking CXX executable stress_test
-[ 78%] Built target stress_test
-[ 82%] Building CXX object CMakeFiles/session_test.dir/tests/session_test.cpp.o
-gmake[2]: *** [CMakeFiles/game_test.dir/build.make:79: CMakeFiles/game_test.dir/tests/game_test.cpp.o] Terminated
-gmake[1]: *** [CMakeFiles/Makefile2:1402: CMakeFiles/game_test.dir/all] Terminated
-gmake[2]: *** [CMakeFiles/session_test.dir/build.make:79: CMakeFiles/session_test.dir/tests/session_test.cpp.o] Terminated
+gmake[2]: *** [CMakeFiles/stress_test.dir/build.make:79: CMakeFiles/stress_test.dir/tests/stress_test.cpp.o] Terminated
+gmake[1]: *** [CMakeFiles/Makefile2:1306: CMakeFiles/stress_test.dir/all] Terminated
 gmake: *** [Makefile:101: all] Terminated
-gmake[2]: *** wait: No child processes.  Stop.
-gmake[2]: *** Waiting for unfinished jobs....
-gmake[2]: *** wait: No child processes.  Stop.
+gmake[2]: *** [CMakeFiles/editor_test.dir/build.make:79: CMakeFiles/editor_test.dir/tests/editor_test.cpp.o] Terminated
+gmake[2]: *** [CMakeFiles/game_test.dir/build.make:79: CMakeFiles/game_test.dir/tests/game_test.cpp.o] Terminated
