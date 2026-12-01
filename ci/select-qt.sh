@@ -1,26 +1,48 @@
 #!/usr/bin/env bash
 set -euo pipefail
 host=$1 target=$2 arch=$3
+root=${4:-$PWD/Qt-sdk}
+mkdir -p "$root"; root=$(cd "$root" && pwd)
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+retry() { local n; for n in 1 2 3; do "$@" && return 0; sleep "$n"; done; return 1; }
 for base in https://download.qt.io https://mirrors.ocf.berkeley.edu/qt https://ftp.fau.de/qtproject; do
+  printf '[aqt]\nbaseurl = %s\n' "$base" > "$work/settings.ini"
+  config="$work/settings.ini"
+  if [[ $host == windows ]]; then config=$(cygpath -m "$config"); fi
+  aqt() { python -m aqt -c "$config" "$@"; }
   echo "Repository: $base ($host/$target/$arch)" >&2
-  query() { local n; for n in 1 2 3; do python -m aqt list-qt "$host" "$target" --base "$base" "$@" && return 0; sleep "$n"; done; return 1; }
-  versions=$(query) || continue
+  versions=$(retry aqt list-qt "$host" "$target") || versions='6.11.2 6.11.1 6.11.0'
   echo "Available versions: $versions" >&2
   for version in $(printf '%s\n' "$versions" | tr ' ' '\n' | grep -E '^6\.11\.[0-9]+$' | sort -t. -k3,3nr); do
-    arches=$(query --arch "$version") || continue
+    arches=$(retry aqt list-qt "$host" "$target" --arch "$version") || continue
     echo "$version architectures: $arches" >&2
     grep -qw "$arch" <<< "$arches" || continue
-    modules=$(query --modules "$version" "$arch") || continue
-    echo "$version modules: $modules" >&2
+    modules=$(retry aqt list-qt "$host" "$target" --modules "$version" "$arch") || continue
     grep -qw qtmultimedia <<< "$modules" || continue
-    if [[ $target == android ]]; then
-      host_arches=$(python -m aqt list-qt "$host" desktop --base "$base" --arch "$version") || continue
-      grep -qw linux_gcc_64 <<< "$host_arches" || continue
-    fi
-    echo "version=$version" >> "$GITHUB_OUTPUT"
-    echo "mirror=$base" >> "$GITHUB_OUTPUT"
-    exit 0
+    # Каждая попытка установки начинается с чистого каталога.
+    for attempt in 1 2 3; do
+      stage="$root/.attempt-$version"; rm -rf "$stage"; mkdir -p "$stage"
+      output="$stage"; if [[ $host == windows ]]; then output=$(cygpath -m "$stage"); fi
+      if aqt install-qt "$host" "$target" "$version" "$arch" -O "$output" -m qtmultimedia; then
+        if [[ $target == android ]]; then
+          aqt install-qt "$host" desktop "$version" linux_gcc_64 -O "$stage" -m qtmultimedia || continue
+        fi
+        dest="$root/$version"; rm -rf "$dest"; mv "$stage/$version" "$dest"
+        case "$arch" in win64_msvc2022_64) folder=msvc2022_64;; *) folder=$arch;; esac
+        sdk="$dest/$folder"; [[ -d "$sdk/bin" ]] || exit 1
+        if [[ $host == windows ]]; then sdk=$(cygpath -m "$sdk"); fi
+        printf 'version=%s\nmirror=%s\nroot=%s\n' "$version" "$base" "$sdk" >> "$GITHUB_OUTPUT"
+        printf 'QT_ROOT_DIR=%s\nCMAKE_PREFIX_PATH=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"
+        if [[ $target == android ]]; then
+          host_sdk="$dest/gcc_64"; [[ -d "$host_sdk/bin" ]] || host_sdk="$dest/linux_gcc_64"
+          [[ -d "$host_sdk/bin" ]] || exit 1
+          printf 'QT_HOST_PATH=%s\n' "$host_sdk" >> "$GITHUB_ENV"
+        fi
+        printf '%s/bin\n' "$sdk" >> "$GITHUB_PATH"
+        exit 0
+      fi
+      sleep "$attempt"
+    done
   done
 done
-echo 'No matching SDK; inspect repository diagnostics above.' >&2
-exit 1
+echo 'SDK installation failed; see diagnostics above.' >&2; exit 1

@@ -1,0 +1,355 @@
+Internal ctest changing into directory: /tmp/s83-address
+Test project /tmp/s83-address
+      Start  1: threadcompat_rules
+ 1/13 Test  #1: threadcompat_rules ...............   Passed    0.02 sec
+      Start  2: search_budget
+ 2/13 Test  #2: search_budget ....................   Passed    0.05 sec
+      Start  3: collection_rules
+ 3/13 Test  #3: collection_rules .................   Passed    0.01 sec
+      Start  4: certified_variants
+Could not find executable /tmp/s83-address/variant_test
+Looked in the following places:
+/tmp/s83-address/variant_test
+/tmp/s83-address/variant_test
+/tmp/s83-address/Release/variant_test
+/tmp/s83-address/Release/variant_test
+/tmp/s83-address/Debug/variant_test
+/tmp/s83-address/Debug/variant_test
+/tmp/s83-address/MinSizeRel/variant_test
+/tmp/s83-address/MinSizeRel/variant_test
+/tmp/s83-address/RelWithDebInfo/variant_test
+/tmp/s83-address/RelWithDebInfo/variant_test
+/tmp/s83-address/Deployment/variant_test
+/tmp/s83-address/Deployment/variant_test
+/tmp/s83-address/Development/variant_test
+/tmp/s83-address/Development/variant_test
+tmp/s83-address/variant_test
+tmp/s83-address/variant_test
+tmp/s83-address/Release/variant_test
+tmp/s83-address/Release/variant_test
+tmp/s83-address/Debug/variant_test
+tmp/s83-address/Debug/variant_test
+tmp/s83-address/MinSizeRel/variant_test
+tmp/s83-address/MinSizeRel/variant_test
+tmp/s83-address/RelWithDebInfo/variant_test
+tmp/s83-address/RelWithDebInfo/variant_test
+tmp/s83-address/Deployment/variant_test
+tmp/s83-address/Deployment/variant_test
+tmp/s83-address/Development/variant_test
+tmp/s83-address/Development/variant_test
+Unable to find executable: /tmp/s83-address/variant_test
+ 4/13 Test  #4: certified_variants ...............***Not Run   0.00 sec
+      Start  5: certified_rules
+Could not find executable /tmp/s83-address/certified_test
+Looked in the following places:
+/tmp/s83-address/certified_test
+/tmp/s83-address/certified_test
+/tmp/s83-address/Release/certified_test
+/tmp/s83-address/Release/certified_test
+/tmp/s83-address/Debug/certified_test
+/tmp/s83-address/Debug/certified_test
+/tmp/s83-address/MinSizeRel/certified_test
+/tmp/s83-address/MinSizeRel/certified_test
+/tmp/s83-address/RelWithDebInfo/certified_test
+/tmp/s83-address/RelWithDebInfo/certified_test
+/tmp/s83-address/Deployment/certified_test
+/tmp/s83-address/Deployment/certified_test
+/tmp/s83-address/Development/certified_test
+/tmp/s83-address/Development/certified_test
+tmp/s83-address/certified_test
+tmp/s83-address/certified_test
+tmp/s83-address/Release/certified_test
+tmp/s83-address/Release/certified_test
+tmp/s83-address/Debug/certified_test
+tmp/s83-address/Debug/certified_test
+tmp/s83-address/MinSizeRel/certified_test
+tmp/s83-address/MinSizeRel/certified_test
+tmp/s83-address/RelWithDebInfo/certified_test
+tmp/s83-address/RelWithDebInfo/certified_test
+tmp/s83-address/Deployment/certified_test
+tmp/s83-address/Deployment/certified_test
+tmp/s83-address/Development/certified_test
+tmp/s83-address/Development/certified_test
+Unable to find executable: /tmp/s83-address/certified_test
+ 5/13 Test  #5: certified_rules ..................***Not Run   0.00 sec
+      Start  6: expert_generation
+Could not find executable /tmp/s83-address/expert_test
+Looked in the following places:
+/tmp/s83-address/expert_test
+/tmp/s83-address/expert_test
+/tmp/s83-address/Release/expert_test
+/tmp/s83-address/Release/expert_test
+/tmp/s83-address/Debug/expert_test
+/tmp/s83-address/Debug/expert_test
+/tmp/s83-address/MinSizeRel/expert_test
+/tmp/s83-address/MinSizeRel/expert_test
+/tmp/s83-address/RelWithDebInfo/expert_test
+/tmp/s83-address/RelWithDebInfo/expert_test
+/tmp/s83-address/Deployment/expert_test
+/tmp/s83-address/Deployment/expert_test
+/tmp/s83-address/Development/expert_test
+/tmp/s83-address/Development/expert_test
+tmp/s83-address/expert_test
+tmp/s83-address/expert_test
+tmp/s83-address/Release/expert_test
+tmp/s83-address/Release/expert_test
+tmp/s83-address/Debug/expert_test
+tmp/s83-address/Debug/expert_test
+tmp/s83-address/MinSizeRel/expert_test
+tmp/s83-address/MinSizeRel/expert_test
+tmp/s83-address/RelWithDebInfo/expert_test
+tmp/s83-address/RelWithDebInfo/expert_test
+tmp/s83-address/Deployment/expert_test
+tmp/s83-address/Deployment/expert_test
+tmp/s83-address/Development/expert_test
+tmp/s83-address/Development/expert_test
+Unable to find executable: /tmp/s83-address/expert_test
+ 6/13 Test  #6: expert_generation ................***Not Run   0.00 sec
+      Start  7: complex_generation
+Could not find executable /tmp/s83-address/complex_test
+Looked in the following places:
+/tmp/s83-address/complex_test
+/tmp/s83-address/complex_test
+/tmp/s83-address/Release/complex_test
+/tmp/s83-address/Release/complex_test
+/tmp/s83-address/Debug/complex_test
+/tmp/s83-address/Debug/complex_test
+/tmp/s83-address/MinSizeRel/complex_test
+/tmp/s83-address/MinSizeRel/complex_test
+/tmp/s83-address/RelWithDebInfo/complex_test
+/tmp/s83-address/RelWithDebInfo/complex_test
+/tmp/s83-address/Deployment/complex_test
+/tmp/s83-address/Deployment/complex_test
+/tmp/s83-address/Development/complex_test
+/tmp/s83-address/Development/complex_test
+tmp/s83-address/complex_test
+tmp/s83-address/complex_test
+tmp/s83-address/Release/complex_test
+tmp/s83-address/Release/complex_test
+tmp/s83-address/Debug/complex_test
+tmp/s83-address/Debug/complex_test
+tmp/s83-address/MinSizeRel/complex_test
+tmp/s83-address/MinSizeRel/complex_test
+tmp/s83-address/RelWithDebInfo/complex_test
+tmp/s83-address/RelWithDebInfo/complex_test
+tmp/s83-address/Deployment/complex_test
+tmp/s83-address/Deployment/complex_test
+tmp/s83-address/Development/complex_test
+tmp/s83-address/Development/complex_test
+Unable to find executable: /tmp/s83-address/complex_test
+ 7/13 Test  #7: complex_generation ...............***Not Run   0.00 sec
+      Start  8: concurrent_stress
+Could not find executable /tmp/s83-address/stress_test
+Looked in the following places:
+/tmp/s83-address/stress_test
+/tmp/s83-address/stress_test
+/tmp/s83-address/Release/stress_test
+/tmp/s83-address/Release/stress_test
+/tmp/s83-address/Debug/stress_test
+/tmp/s83-address/Debug/stress_test
+/tmp/s83-address/MinSizeRel/stress_test
+/tmp/s83-address/MinSizeRel/stress_test
+/tmp/s83-address/RelWithDebInfo/stress_test
+/tmp/s83-address/RelWithDebInfo/stress_test
+/tmp/s83-address/Deployment/stress_test
+/tmp/s83-address/Deployment/stress_test
+/tmp/s83-address/Development/stress_test
+/tmp/s83-address/Development/stress_test
+tmp/s83-address/stress_test
+tmp/s83-address/stress_test
+tmp/s83-address/Release/stress_test
+tmp/s83-address/Release/stress_test
+tmp/s83-address/Debug/stress_test
+tmp/s83-address/Debug/stress_test
+tmp/s83-address/MinSizeRel/stress_test
+tmp/s83-address/MinSizeRel/stress_test
+tmp/s83-address/RelWithDebInfo/stress_test
+tmp/s83-address/RelWithDebInfo/stress_test
+tmp/s83-address/Deployment/stress_test
+tmp/s83-address/Deployment/stress_test
+tmp/s83-address/Development/stress_test
+tmp/s83-address/Development/stress_test
+Unable to find executable: /tmp/s83-address/stress_test
+ 8/13 Test  #8: concurrent_stress ................***Not Run   0.00 sec
+      Start  9: touch_direction
+Could not find executable /tmp/s83-address/touch_test
+Looked in the following places:
+/tmp/s83-address/touch_test
+/tmp/s83-address/touch_test
+/tmp/s83-address/Release/touch_test
+/tmp/s83-address/Release/touch_test
+/tmp/s83-address/Debug/touch_test
+/tmp/s83-address/Debug/touch_test
+/tmp/s83-address/MinSizeRel/touch_test
+/tmp/s83-address/MinSizeRel/touch_test
+/tmp/s83-address/RelWithDebInfo/touch_test
+/tmp/s83-address/RelWithDebInfo/touch_test
+/tmp/s83-address/Deployment/touch_test
+/tmp/s83-address/Deployment/touch_test
+/tmp/s83-address/Development/touch_test
+/tmp/s83-address/Development/touch_test
+tmp/s83-address/touch_test
+tmp/s83-address/touch_test
+tmp/s83-address/Release/touch_test
+tmp/s83-address/Release/touch_test
+tmp/s83-address/Debug/touch_test
+tmp/s83-address/Debug/touch_test
+tmp/s83-address/MinSizeRel/touch_test
+tmp/s83-address/MinSizeRel/touch_test
+tmp/s83-address/RelWithDebInfo/touch_test
+tmp/s83-address/RelWithDebInfo/touch_test
+tmp/s83-address/Deployment/touch_test
+tmp/s83-address/Deployment/touch_test
+tmp/s83-address/Development/touch_test
+tmp/s83-address/Development/touch_test
+Unable to find executable: /tmp/s83-address/touch_test
+ 9/13 Test  #9: touch_direction ..................***Not Run   0.00 sec
+      Start 10: editor_rules
+Could not find executable /tmp/s83-address/editor_test
+Looked in the following places:
+/tmp/s83-address/editor_test
+/tmp/s83-address/editor_test
+/tmp/s83-address/Release/editor_test
+/tmp/s83-address/Release/editor_test
+/tmp/s83-address/Debug/editor_test
+/tmp/s83-address/Debug/editor_test
+/tmp/s83-address/MinSizeRel/editor_test
+/tmp/s83-address/MinSizeRel/editor_test
+/tmp/s83-address/RelWithDebInfo/editor_test
+/tmp/s83-address/RelWithDebInfo/editor_test
+/tmp/s83-address/Deployment/editor_test
+/tmp/s83-address/Deployment/editor_test
+/tmp/s83-address/Development/editor_test
+/tmp/s83-address/Development/editor_test
+tmp/s83-address/editor_test
+tmp/s83-address/editor_test
+tmp/s83-address/Release/editor_test
+tmp/s83-address/Release/editor_test
+tmp/s83-address/Debug/editor_test
+tmp/s83-address/Debug/editor_test
+tmp/s83-address/MinSizeRel/editor_test
+tmp/s83-address/MinSizeRel/editor_test
+tmp/s83-address/RelWithDebInfo/editor_test
+tmp/s83-address/RelWithDebInfo/editor_test
+tmp/s83-address/Deployment/editor_test
+tmp/s83-address/Deployment/editor_test
+tmp/s83-address/Development/editor_test
+tmp/s83-address/Development/editor_test
+Unable to find executable: /tmp/s83-address/editor_test
+10/13 Test #10: editor_rules .....................***Not Run   0.00 sec
+      Start 11: game_rules
+Could not find executable /tmp/s83-address/game_test
+Looked in the following places:
+/tmp/s83-address/game_test
+/tmp/s83-address/game_test
+/tmp/s83-address/Release/game_test
+/tmp/s83-address/Release/game_test
+/tmp/s83-address/Debug/game_test
+/tmp/s83-address/Debug/game_test
+/tmp/s83-address/MinSizeRel/game_test
+/tmp/s83-address/MinSizeRel/game_test
+/tmp/s83-address/RelWithDebInfo/game_test
+/tmp/s83-address/RelWithDebInfo/game_test
+/tmp/s83-address/Deployment/game_test
+/tmp/s83-address/Deployment/game_test
+/tmp/s83-address/Development/game_test
+/tmp/s83-address/Development/game_test
+tmp/s83-address/game_test
+tmp/s83-address/game_test
+tmp/s83-address/Release/game_test
+tmp/s83-address/Release/game_test
+tmp/s83-address/Debug/game_test
+tmp/s83-address/Debug/game_test
+tmp/s83-address/MinSizeRel/game_test
+tmp/s83-address/MinSizeRel/game_test
+tmp/s83-address/RelWithDebInfo/game_test
+tmp/s83-address/RelWithDebInfo/game_test
+tmp/s83-address/Deployment/game_test
+tmp/s83-address/Deployment/game_test
+tmp/s83-address/Development/game_test
+tmp/s83-address/Development/game_test
+Unable to find executable: /tmp/s83-address/game_test
+11/13 Test #11: game_rules .......................***Not Run   0.00 sec
+      Start 12: session_rules
+Could not find executable /tmp/s83-address/session_test
+Looked in the following places:
+/tmp/s83-address/session_test
+/tmp/s83-address/session_test
+/tmp/s83-address/Release/session_test
+/tmp/s83-address/Release/session_test
+/tmp/s83-address/Debug/session_test
+/tmp/s83-address/Debug/session_test
+/tmp/s83-address/MinSizeRel/session_test
+/tmp/s83-address/MinSizeRel/session_test
+/tmp/s83-address/RelWithDebInfo/session_test
+/tmp/s83-address/RelWithDebInfo/session_test
+/tmp/s83-address/Deployment/session_test
+/tmp/s83-address/Deployment/session_test
+/tmp/s83-address/Development/session_test
+/tmp/s83-address/Development/session_test
+tmp/s83-address/session_test
+tmp/s83-address/session_test
+tmp/s83-address/Release/session_test
+tmp/s83-address/Release/session_test
+tmp/s83-address/Debug/session_test
+tmp/s83-address/Debug/session_test
+tmp/s83-address/MinSizeRel/session_test
+tmp/s83-address/MinSizeRel/session_test
+tmp/s83-address/RelWithDebInfo/session_test
+tmp/s83-address/RelWithDebInfo/session_test
+tmp/s83-address/Deployment/session_test
+tmp/s83-address/Deployment/session_test
+tmp/s83-address/Development/session_test
+tmp/s83-address/Development/session_test
+Unable to find executable: /tmp/s83-address/session_test
+12/13 Test #12: session_rules ....................***Not Run   0.00 sec
+      Start 13: audio_synthesis
+Could not find executable /tmp/s83-address/audio_test
+Looked in the following places:
+/tmp/s83-address/audio_test
+/tmp/s83-address/audio_test
+/tmp/s83-address/Release/audio_test
+/tmp/s83-address/Release/audio_test
+/tmp/s83-address/Debug/audio_test
+/tmp/s83-address/Debug/audio_test
+/tmp/s83-address/MinSizeRel/audio_test
+/tmp/s83-address/MinSizeRel/audio_test
+/tmp/s83-address/RelWithDebInfo/audio_test
+/tmp/s83-address/RelWithDebInfo/audio_test
+/tmp/s83-address/Deployment/audio_test
+/tmp/s83-address/Deployment/audio_test
+/tmp/s83-address/Development/audio_test
+/tmp/s83-address/Development/audio_test
+tmp/s83-address/audio_test
+tmp/s83-address/audio_test
+tmp/s83-address/Release/audio_test
+tmp/s83-address/Release/audio_test
+tmp/s83-address/Debug/audio_test
+tmp/s83-address/Debug/audio_test
+tmp/s83-address/MinSizeRel/audio_test
+tmp/s83-address/MinSizeRel/audio_test
+tmp/s83-address/RelWithDebInfo/audio_test
+tmp/s83-address/RelWithDebInfo/audio_test
+tmp/s83-address/Deployment/audio_test
+tmp/s83-address/Deployment/audio_test
+tmp/s83-address/Development/audio_test
+tmp/s83-address/Development/audio_test
+Unable to find executable: /tmp/s83-address/audio_test
+13/13 Test #13: audio_synthesis ..................***Not Run   0.00 sec
+
+23% tests passed, 10 tests failed out of 13
+
+Total Test time (real) =   0.08 sec
+
+The following tests FAILED:
+	  4 - certified_variants (Not Run)
+	  5 - certified_rules (Not Run)
+	  6 - expert_generation (Not Run)
+	  7 - complex_generation (Not Run)
+	  8 - concurrent_stress (Not Run)
+	  9 - touch_direction (Not Run)
+	 10 - editor_rules (Not Run)
+	 11 - game_rules (Not Run)
+	 12 - session_rules (Not Run)
+	 13 - audio_synthesis (Not Run)
+Errors while running CTest

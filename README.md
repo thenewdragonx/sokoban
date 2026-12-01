@@ -87,3 +87,9 @@ See reports/validation.md for current results; reports-0.9.8-hotfix is historica
 
 ## 0.9.8.3
 CI: separate ARM64 device/simulator jobs; validate Mach-O platform with vtool before linking. Both jobs currently install the same Qt iOS package; a device-only SDK will fail simulator preflight explicitly. Supply a compatible simulator SDK to enable that job. SDK discovery uses unfiltered version listings and retries metadata queries on three mirrors; installation uses the selected mirror via aqt-args. Live mirror and action compatibility are not verified locally. No checksum bypass. Linux/macOS build configuration and CPack retained. Application sources and tests unchanged. Release 13/13 (1.77 s). Sanitizer builds interrupted by execution time limit; partial CTest results in reports (missing executables are Not Run). No remote jobs or Apple tools executed locally.
+
+## 0.9.8.4
+
+Исправлен порядок аргументов lipo, проверка архитектуры теперь прекращает сборку при ошибке. iOS упаковывается в ZIP через ditto (без подписи). Для симулятора предусмотрена отдельная сборка Qt из исходников, экспериментальная и не проверенная на Apple. Windows/Android: конфигурация зеркала через aqt -c, три попытки полной установки, контрольные суммы не отключаются. Android устанавливает также настольный SDK. Добавлен автономный тест CI с имитацией команд; он не подтверждает совместимость реальных CLI. Linux/macOS desktop сохранены. Исходники src и tests идентичны 0.9.8.3.
+
+Локально Release 13/13; mock CI успешно. Сборки санитайзеров прерваны лимитом времени; выполнены доступные бинарники: ASan 4/13, UBSan 4/13, TSan 9/13, все с кодом 0. Qt SDK отсутствует; реальные установки SDK, сборка симулятора, упаковка iOS и удалённые задания не проверены. Журналы в reports; исторические результаты в reports-0.9.8.3 и более ранних каталогах.

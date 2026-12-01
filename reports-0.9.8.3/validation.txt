@@ -1,0 +1,1 @@
+Release 13/13; ASan 3/13, UBSan 4/13, TSan 8/13; remaining tests not run because builds timed out. YAML and bash syntax checked. No Qt SDK or remote CI validation.

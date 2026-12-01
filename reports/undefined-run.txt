@@ -1,0 +1,4 @@
+budget_test exit=0
+collection_test exit=0
+threadcompat_test exit=0
+variant_test exit=0

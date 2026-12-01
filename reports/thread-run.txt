@@ -1,0 +1,9 @@
+budget_test exit=0
+certified_test exit=0
+collection_test exit=0
+complex_test exit=0
+expert_test exit=0
+stress_test exit=0
+threadcompat_test exit=0
+touch_test exit=0
+variant_test exit=0

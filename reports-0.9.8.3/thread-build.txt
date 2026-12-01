@@ -1,0 +1,36 @@
+[  3%] Building CXX object CMakeFiles/benchmark.dir/tests/benchmark.cpp.o
+[  7%] Building CXX object CMakeFiles/threadcompat_test.dir/tests/threadcompat_test.cpp.o
+[ 10%] Linking CXX executable threadcompat_test
+[ 10%] Built target threadcompat_test
+[ 14%] Building CXX object CMakeFiles/budget_test.dir/tests/budget_test.cpp.o
+[ 17%] Linking CXX executable benchmark
+[ 17%] Built target benchmark
+[ 21%] Building CXX object CMakeFiles/collection_test.dir/tests/collection_test.cpp.o
+[ 25%] Linking CXX executable collection_test
+[ 25%] Built target collection_test
+[ 28%] Building CXX object CMakeFiles/variant_test.dir/tests/variant_test.cpp.o
+[ 32%] Linking CXX executable budget_test
+[ 32%] Built target budget_test
+[ 35%] Building CXX object CMakeFiles/certified_test.dir/tests/certified_test.cpp.o
+[ 39%] Linking CXX executable variant_test
+[ 39%] Built target variant_test
+[ 42%] Building CXX object CMakeFiles/expert_test.dir/tests/expert_test.cpp.o
+[ 46%] Linking CXX executable expert_test
+[ 46%] Built target expert_test
+[ 50%] Building CXX object CMakeFiles/complex_test.dir/tests/complex_test.cpp.o
+[ 53%] Linking CXX executable certified_test
+[ 53%] Built target certified_test
+[ 57%] Building CXX object CMakeFiles/stress_test.dir/tests/stress_test.cpp.o
+[ 60%] Linking CXX executable complex_test
+[ 60%] Built target complex_test
+[ 64%] Building CXX object CMakeFiles/touch_test.dir/tests/touch_test.cpp.o
+[ 67%] Linking CXX executable touch_test
+[ 67%] Built target touch_test
+[ 71%] Building CXX object CMakeFiles/editor_test.dir/tests/editor_test.cpp.o
+gmake[2]: *** [CMakeFiles/stress_test.dir/build.make:79: CMakeFiles/stress_test.dir/tests/stress_test.cpp.o] Terminated
+gmake[1]: *** [CMakeFiles/Makefile2:1306: CMakeFiles/stress_test.dir/all] Terminated
+gmake[2]: *** [CMakeFiles/editor_test.dir/build.make:79: CMakeFiles/editor_test.dir/tests/editor_test.cpp.o] Terminated
+gmake[1]: *** [CMakeFiles/Makefile2:1370: CMakeFiles/editor_test.dir/all] Terminated
+gmake: *** wait: No child processes.  Stop.
+gmake: *** Waiting for unfinished jobs....
+gmake: *** wait: No child processes.  Stop.
