@@ -26,10 +26,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: jurplel/install-qt-action@v4
         with:
-          version: '6.11.2'
+          version: ${{ matrix.os == 'windows-2022' && '6.11.*' || '6.11.2' }}
           arch: ${{ matrix.arch }}
+          aqtversion: '==3.3.*'
+          setup-python: false
           modules: qtmultimedia
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dev libegl-dev libxcb-cursor0
@@ -53,9 +58,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'aqtinstall==3.3.*'
+      - run: python -m aqt list-qt linux android --spec '6.11.*'
       - uses: jurplel/install-qt-action@v4
         with:
-          version: '6.11.2'
+          version: '6.11.*'
+          setup-python: false
           target: android
           host: linux
           arch: android_arm64_v8a
@@ -73,9 +84,13 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.11.2'
+          setup-python: false
           target: ios
           host: mac
           arch: ios
