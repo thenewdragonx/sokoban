@@ -4,7 +4,9 @@ set -euo pipefail
 version=6.11.2
 work="$RUNNER_TEMP/qt-simulator"; mkdir -p "$work"
 python -m pip install 'aqtinstall==3.3.*'
-python -m aqt install-qt mac desktop "$version" clang_64 -m qtmultimedia -O "$work/host"
+python -m aqt install-qt mac desktop "$version" clang_64 -m qtshadertools qtdeclarative qtmultimedia -O "$work/host"
+find "$work/host" -name Qt6ShaderToolsToolsConfig.cmake | grep .
+find "$work/host" -name qsb -type f | grep .
 git clone --depth 1 --branch "v$version" https://code.qt.io/qt/qt5.git "$work/source"
 (cd "$work/source" && perl init-repository --module-subset=qtbase,qtshadertools,qtdeclarative,qtmultimedia)
 mkdir -p "$work/build"; cd "$work/build"

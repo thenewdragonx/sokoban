@@ -15,6 +15,9 @@ while IFS= read -r -d '' f; do
     lipo "$f" -thin arm64 -output "$work/arm.a" 2>/dev/null || { lipo "$f" -verify_arch arm64 || exit 1; cp "$f" "$work/arm.a"; }
     (cd "$work/objects" && ar -x "$work/arm.a")
     while IFS= read -r -d '' obj; do
+      case "$(basename "$obj")" in
+        __.SYMDEF|"__.SYMDEF SORTED"|__.SYMDEF_64|"__.SYMDEF_64 SORTED") continue;;
+      esac
       lipo "$obj" -verify_arch arm64 || exit 1
       check "$obj" "$f:$obj" || exit 1; count=$((count+1))
     done < <(find "$work/objects" -type f -print0)
