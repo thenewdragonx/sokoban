@@ -1,4 +1,4 @@
-name: Sokoban 0.9.8.4 - Qt 6.11 build
+name: Sokoban 0.9.8.5 - Qt 6.11 build
 on: [push, pull_request, workflow_dispatch]
 jobs:
   ci-scripts:
@@ -17,7 +17,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.4 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.5 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - run: cmake -S . -B core -DSOKOBAN_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=${{ matrix.sanitizer }} -g"
       - run: cmake --build core --parallel 2
@@ -39,7 +39,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.4 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.5 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
@@ -47,9 +47,11 @@ jobs:
       - if: runner.os == 'Windows'
         run: python -m pip install 'aqtinstall==3.3.*'
       - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
         id: sdk
         shell: bash
-        run: bash ci/select-qt.sh windows desktop win64_msvc2022_64
+        run: bash ci/select-qt.sh windows desktop win64_msvc2022_64 || bash ci/build-qt-source.sh windows
       - if: runner.os != 'Windows'
         uses: jurplel/install-qt-action@v4
         with:
@@ -81,7 +83,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.4 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.5 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-java@v4
         with:
@@ -91,9 +93,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'aqtinstall==3.3.*'
-      - id: sdk
-        run: bash ci/select-qt.sh linux android android_arm64_v8a
       - run: sdkmanager 'platforms;android-35' 'ndk;27.2.12479018' 'build-tools;35.0.0'
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgl1-mesa-dev libegl-dev libxkbcommon-dev libxcb-cursor-dev libasound2-dev libpulse-dev
+      - id: sdk
+        run: bash ci/select-qt.sh linux android android_arm64_v8a || bash ci/build-qt-source.sh android
       - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Ninja -DQT_HOST_PATH="$QT_HOST_PATH" -DANDROID_SDK_ROOT="$ANDROID_HOME" -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" -DBUILD_TESTING=OFF'
       - run: cmake --build build --target apk
       - uses: actions/upload-artifact@v4
@@ -118,7 +121,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.4 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.5 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
