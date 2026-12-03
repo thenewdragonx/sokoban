@@ -12,6 +12,14 @@ HEADERS += src/touchcore.h
 HEADERS += src/objects.h
 
 HEADERS += src/threadcompat.h
-VERSION = 0.9.8.5
+VERSION = 0.9.8.6
 
 ios: QTPLUGIN -= ffmpegmediaplugin
+win32: RC_FILE = resources/sokoban.rc
+win32: INCLUDEPATH += $$PWD/resources
+win32-msvc* {
+ QMAKE_CXXFLAGS += /guard:cf /GS
+ QMAKE_LFLAGS += /guard:cf /DYNAMICBASE /NXCOMPAT /MANIFEST:NO
+}
+macx:!ios: ICON = resources/sokoban.icns
+macx: QMAKE_TARGET_BUNDLE_PREFIX = org.sokoban
