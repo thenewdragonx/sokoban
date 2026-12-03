@@ -12,7 +12,7 @@ HEADERS += src/touchcore.h
 HEADERS += src/objects.h
 
 HEADERS += src/threadcompat.h
-VERSION = 0.9.8.6
+VERSION = 0.9.8.7
 
 ios: QTPLUGIN -= ffmpegmediaplugin
 win32: RC_FILE = resources/sokoban.rc
