@@ -29,7 +29,7 @@ for base in https://download.qt.io https://mirrors.ocf.berkeley.edu/qt https://f
           aqt install-qt --base "$base" "$host" desktop "$version" linux_gcc_64 -O "$stage" -m qtmultimedia || continue
         fi
         dest="$root/$version"; rm -rf "$dest"; mv "$stage/$version" "$dest"
-        case "$arch" in win64_msvc2022_64) folder=msvc2022_64;; *) folder=$arch;; esac
+        case "$arch" in win64_msvc2022_64) folder=msvc2022_64;; win64_mingw) folder=mingw_64;; *) folder=$arch;; esac
         sdk="$dest/$folder"; [[ -d "$sdk/bin" ]] || exit 1
         if [[ $host == windows ]]; then sdk=$(cygpath -m "$sdk"); fi
         printf 'version=%s\nmirror=%s\nroot=%s\n' "$version" "$base" "$sdk" >> "$GITHUB_OUTPUT"

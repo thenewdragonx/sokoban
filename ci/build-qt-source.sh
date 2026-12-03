@@ -4,6 +4,11 @@ mode=$1
 version=6.11.2
 work="$RUNNER_TEMP/qt-source-$mode"
 mkdir -p "$work"
+script_dir=$(cd "$(dirname "$0")" && pwd)
+if python "$script_dir/cache-sdk.py" verify "$work/sdk" && { [[ $mode != android ]] || python "$script_dir/cache-sdk.py" verify "$work/host"; }; then
+  echo "Verified cached SDK"
+else
+rm -rf "$work/source" "$work/build" "$work/host-build" "$work/sdk" "$work/host"
 git clone --depth 1 --branch "v$version" https://code.qt.io/qt/qt5.git "$work/source"
 (cd "$work/source" && perl init-repository --module-subset=qtbase,qtshadertools,qtdeclarative,qtmultimedia)
 common=(-release -opensource -confirm-license -nomake examples -nomake tests -no-feature-ffmpeg)
@@ -17,6 +22,10 @@ case "$mode" in
  android) build_qt "$work/host-build" "$work/host"; build_qt "$work/build" "$work/sdk" -platform android-clang -qt-host-path "$work/host" -android-sdk "$ANDROID_HOME" -android-ndk "$ANDROID_HOME/ndk/27.2.12479018" -android-abis arm64-v8a; printf 'QT_HOST_PATH=%s\n' "$work/host" >> "$GITHUB_ENV";;
  *) exit 2;;
 esac
+python "$script_dir/cache-sdk.py" save "$work/sdk"
+if [[ $mode == android ]]; then python "$script_dir/cache-sdk.py" save "$work/host"; fi
+fi
+if [[ $mode == android ]]; then printf 'QT_HOST_PATH=%s\n' "$work/host" >> "$GITHUB_ENV"; fi
 sdk="$work/sdk"
 if [[ $mode == windows ]]; then sdk=$(cygpath -m "$sdk"); fi
 printf 'QT_ROOT_DIR=%s\nCMAKE_PREFIX_PATH=%s\n' "$sdk" "$sdk" >> "$GITHUB_ENV"

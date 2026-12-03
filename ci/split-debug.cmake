@@ -1,0 +1,5 @@
+if(config STREQUAL "Release")
+ execute_process(COMMAND "${objcopy}" --only-keep-debug "${binary}" "${binary}.debug" COMMAND_ERROR_IS_FATAL ANY)
+ execute_process(COMMAND "${strip}" --strip-debug "${binary}" COMMAND_ERROR_IS_FATAL ANY)
+ execute_process(COMMAND "${objcopy}" "--add-gnu-debuglink=${binary}.debug" "${binary}" COMMAND_ERROR_IS_FATAL ANY)
+endif()

@@ -1,0 +1,16 @@
+/tmp/Sokoban-0.9.8.5-Darwin.zip Sokoban-0.9.8.5-Darwin/Sokoban.app/Contents/MacOS/Sokoban
+Traceback (most recent call last):
+  File "/mnt/data/Sokoban-0.9.8.6/ci/check-package.py", line 23, in <module>
+    info=plistlib.loads(z.read(min(pl,key=len))); assert info['CFBundleIdentifier']=='org.sokoban.game'
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+/tmp/Sokoban-0.9.8.5-Darwin.zip exit=1
+/tmp/Sokoban-0.9.8.5-Linux.zip Sokoban-0.9.8.5-Linux/bin/Sokoban
+PASS
+/tmp/Sokoban-0.9.8.5-Linux.zip exit=0
+/tmp/Sokoban-0.9.8.5-Windows.zip Sokoban-0.9.8.5-Windows/bin/Sokoban.exe
+PASS
+/tmp/Sokoban-0.9.8.5-Windows.zip exit=0
+/tmp/Sokoban-ios-device.zip Sokoban.app/Sokoban
+PASS
+/tmp/Sokoban-ios-device.zip exit=0
