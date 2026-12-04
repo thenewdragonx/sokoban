@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mode=$1
+if [[ $mode == mingw ]]; then source "$(dirname "$0")/mingw-env.sh"; fi
 version=6.11.2
 work="$RUNNER_TEMP/qt-source-$mode"
 mkdir -p "$work"
@@ -18,11 +19,16 @@ build_qt() {
  (cd "$dir"; if [[ $mode == windows || $mode == mingw ]]; then cmd.exe //c "$(cygpath -w "$work/source/configure.bat")" -prefix "$(cygpath -m "$prefix")" "${common[@]}" "$@"; else "$work/source/configure" -prefix "$prefix" "${common[@]}" "$@"; fi; cmake --build . --parallel 2; cmake --install .)
 }
 case "$mode" in
- mingw) g++ -dumpmachine | grep -q x86_64-w64-mingw32; build_qt "$work/build" "$work/sdk" -platform win32-g++;;
+ mingw) g++ -dumpmachine | grep -q x86_64-w64-mingw32; build_qt "$work/build" "$work/sdk" -platform win32-g++ -- -DCMAKE_C_COMPILER=C:/msys64/mingw64/bin/gcc.exe -DCMAKE_CXX_COMPILER=C:/msys64/mingw64/bin/g++.exe;;
  windows) build_qt "$work/build" "$work/sdk" -platform win32-msvc;;
  android) build_qt "$work/host-build" "$work/host"; build_qt "$work/build" "$work/sdk" -platform android-clang -qt-host-path "$work/host" -android-sdk "$ANDROID_HOME" -android-ndk "$ANDROID_HOME/ndk/27.2.12479018" -android-abis arm64-v8a; printf 'QT_HOST_PATH=%s\n' "$work/host" >> "$GITHUB_ENV";;
  *) exit 2;;
 esac
+if [[ $mode == mingw ]]; then
+  export PATH="$(cygpath -u "$work/sdk")/bin:$PATH"
+  qsb=$(find "$work/sdk" -iname qsb.exe -print -quit)
+  test -n "$qsb"; objdump -p "$qsb" | grep "DLL Name"; "$qsb" --version
+fi
 python "$script_dir/cache-sdk.py" save "$work/sdk"
 if [[ $mode == android ]]; then python "$script_dir/cache-sdk.py" save "$work/host"; fi
 fi
