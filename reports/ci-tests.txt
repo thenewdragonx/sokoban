@@ -1,5 +1,5 @@
 Verified 1 objects for IOS
-Incompatible /tmp/tmp.3KNvWMIHKT/sdk/lib/test.o: platform IOS
+Incompatible /tmp/tmp.LzsDDbaWJV/sdk/lib/test.o: platform IOS
 Verified 1 objects for IOSSIMULATOR
 Verified 2 objects for IOS
 Repository: https://download.qt.io (linux/desktop/linux_gcc_64)
