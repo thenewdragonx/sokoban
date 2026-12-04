@@ -12,7 +12,7 @@ HEADERS += src/touchcore.h
 HEADERS += src/objects.h
 
 HEADERS += src/threadcompat.h
-VERSION = 0.9.8.7
+VERSION = 0.9.8.8
 
 ios: QTPLUGIN -= ffmpegmediaplugin
 win32: RC_FILE = resources/sokoban.rc
@@ -23,3 +23,7 @@ win32-msvc* {
 }
 macx:!ios: ICON = resources/sokoban.icns
 macx: QMAKE_TARGET_BUNDLE_PREFIX = org.sokoban
+
+android: ANDROID_PACKAGE_SOURCE_DIR = $$PWD/android
+android: ANDROID_VERSION_CODE = 90808
+android: ANDROID_VERSION_NAME = 0.9.8.8
