@@ -1,4 +1,4 @@
-name: Sokoban 0.9.8.7 - Qt 6.11 build
+name: Sokoban 0.9.8.8 - Qt 6.11 build
 on: [push, pull_request, workflow_dispatch]
 jobs:
   ci-scripts:
@@ -17,7 +17,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.7 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - run: cmake -S . -B core -DSOKOBAN_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=${{ matrix.sanitizer }} -g"
       - run: cmake --build core --parallel 2
@@ -41,7 +41,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.7 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
@@ -59,13 +59,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/qt-source-${{ matrix.arch == 'win64_mingw' && 'mingw' || 'windows' }}/sdk
-          key: qt-6.11.2-${{ matrix.arch }}-${{ runner.os }}-${{ hashFiles('ci/build-qt-source.sh', 'ci/cache-sdk.py') }}
+          key: qt-6.11.2-${{ matrix.arch }}-${{ runner.os }}-${{ hashFiles('ci/build-qt-source.sh', 'ci/cache-sdk.py', 'ci/mingw-env.sh') }}
+          restore-keys: qt-6.11.2-${{ matrix.arch }}-${{ runner.os }}-
       - if: runner.os == 'Windows'
         id: sdk
         shell: bash
         run: |
           if [[ "${{ matrix.arch }}" == win64_mingw ]]; then
-            export PATH="/c/msys64/mingw64/bin:$PATH"
+            source ci/mingw-env.sh
             echo "C:/msys64/mingw64/bin" >> "$GITHUB_PATH"
             bash ci/build-qt-source.sh mingw
           else
@@ -109,7 +110,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.7 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-java@v4
         with:
@@ -129,14 +130,17 @@ jobs:
             ${{ runner.temp }}/qt-source-android/sdk
             ${{ runner.temp }}/qt-source-android/host
           key: qt-6.11.2-android-ndk27-${{ hashFiles('ci/build-qt-source.sh', 'ci/cache-sdk.py') }}
+          restore-keys: qt-6.11.2-android-ndk27-
       - id: sdk
         run: bash ci/select-qt.sh linux android android_arm64_v8a || bash ci/build-qt-source.sh android
-      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Ninja -DQT_HOST_PATH="$QT_HOST_PATH" -DANDROID_SDK_ROOT="$ANDROID_HOME" -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" -DBUILD_TESTING=OFF'
+      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Ninja -DQT_HOST_PATH="$QT_HOST_PATH" -DANDROID_SDK_ROOT="$ANDROID_HOME" -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release'
       - run: cmake --build build --target apk
+      - run: cmake --build build --target aab
+      - run: bash ci/package-android.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Sokoban-android
-          path: build/**/*.apk
+          path: android-packages/
           if-no-files-found: error
   ios:
     runs-on: macos-15
@@ -155,7 +159,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.7 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
