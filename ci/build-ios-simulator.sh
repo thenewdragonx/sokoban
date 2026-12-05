@@ -23,7 +23,7 @@ fi
 git clone --depth 1 --branch "v$version" https://code.qt.io/qt/qt5.git "$work/source"
 (cd "$work/source" && perl init-repository --module-subset=qtbase,qtshadertools,qtdeclarative,qtmultimedia)
 mkdir -p "$work/build"; cd "$work/build"
-"$work/source/configure" -submodules qtbase,qtshadertools,qtdeclarative,qtmultimedia -prefix "$work/sdk" -qt-host-path "$work/host/$version/macos" -platform macx-ios-clang -release -static -opensource -confirm-license -nomake examples -nomake tests -no-feature-ffmpeg -- -DCMAKE_OSX_SYSROOT=iphonesimulator -DCMAKE_OSX_ARCHITECTURES=arm64
+"$work/source/configure" -submodules qtbase,qtshadertools,qtdeclarative,qtmultimedia -prefix "$work/sdk" -qt-host-path "$work/host/$version/macos" -platform macx-ios-clang -release -static -opensource -confirm-license -nomake examples -nomake tests -no-feature-ffmpeg -skip qtquick3d -- -DCMAKE_OSX_SYSROOT=iphonesimulator -DCMAKE_OSX_ARCHITECTURES=arm64
 cmake --build . --parallel 3
 cmake --install .
 python "$script_dir/cache-sdk.py" save "$work/sdk"

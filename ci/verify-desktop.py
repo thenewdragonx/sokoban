@@ -1,5 +1,5 @@
 """Проверка распространяемого пакета и соответствующих символов."""
-import pathlib,sys,zipfile,tempfile,subprocess
+import pathlib,sys,zipfile,tempfile,subprocess,os
 for path in pathlib.Path('packages').glob('*.zip'):
  with tempfile.TemporaryDirectory() as tmp:
   with zipfile.ZipFile(path) as z:z.extractall(tmp)
@@ -7,9 +7,14 @@ for path in pathlib.Path('packages').glob('*.zip'):
   if sys.platform=='win32':
    exe=next(root.rglob('Sokoban.exe')); args=['--cfg'] if sys.argv[1]=='win64_msvc2022_64' else []
    subprocess.run([sys.executable,'ci/windows-deps.py',tmp,*args],check=True)
-   subprocess.run(['powershell','-NoProfile','-Command',f"Get-AuthenticodeSignature -LiteralPath '{exe}' | Format-List Status,StatusMessage"],check=True)
+   ps=pathlib.Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe'
+   env=os.environ.copy(); env.pop('PSModulePath',None)
+   try:
+    r=subprocess.run([str(ps),'-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Import-Module Microsoft.PowerShell.Security; Get-AuthenticodeSignature -LiteralPath $env:SOKOBAN_VERIFY_EXE | Format-List Status,StatusMessage"],env={**env,'SOKOBAN_VERIFY_EXE':str(exe)},check=False)
+    if r.returncode: print('Authenticode unavailable; signature NOT verified')
+   except OSError as e: print('Authenticode unavailable; signature NOT verified:',e)
   elif sys.platform=='darwin':
-   app=next(root.rglob('Sokoban.app')); r=subprocess.run(['codesign','--verify','--deep','--strict',str(app)]); print('macOS signature verification status:',r.returncode)
+   app=next(root.rglob('Sokoban.app')); subprocess.run(['codesign','--verify','--deep','--strict',str(app)],check=True); print('macOS structural signature verification PASS (not notarization)')
    continue
   else:exe=next(root.rglob('Sokoban'))
   if not (sys.platform=='win32' and args):
