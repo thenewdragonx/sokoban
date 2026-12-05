@@ -1,0 +1,8 @@
+Verified 1 objects for IOS
+Incompatible /tmp/tmp.wqE6OnmGRj/sdk/lib/test.o: platform IOS
+Verified 1 objects for IOSSIMULATOR
+Verified 2 objects for IOS
+Repository: https://download.qt.io (linux/desktop/linux_gcc_64)
+Available versions: 6.11.2 6.10.0
+6.11.2 architectures: linux_gcc_64
+CI mock tests passed

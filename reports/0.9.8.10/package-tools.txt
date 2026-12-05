@@ -1,0 +1,12 @@
+debuglink PASS a.debug
+Traceback (most recent call last):
+  File "/tmp/soko910/Sokoban-0.9.8.10/ci/debuglink.py", line 9, in <module>
+    assert int.from_bytes(b[offset:],'little')==zlib.crc32(debug.read_bytes()),'CRC mismatch'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CRC mismatch
+Corrupt debuglink rejected: PASS
+Added a.dll
+Added b.dll
+PE dependency closure: 3
+PE dependency closure: 3
+Recursive DLL resolution: PASS

@@ -1,0 +1,2 @@
+Missing android/AndroidManifest.xml
+Missing asset correctly rejected

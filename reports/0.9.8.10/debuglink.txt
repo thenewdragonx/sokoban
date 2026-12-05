@@ -1,0 +1,2 @@
+debuglink PASS Sokoban.exe.debug
+debuglink PASS Sokoban.debug

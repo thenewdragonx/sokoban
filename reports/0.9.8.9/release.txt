@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /tmp/s989-release
+Test project /tmp/s989-release
+      Start  1: threadcompat_rules
+ 1/13 Test  #1: threadcompat_rules ...............   Passed    0.01 sec
+      Start  2: search_budget
+ 2/13 Test  #2: search_budget ....................   Passed    0.00 sec
+      Start  3: collection_rules
+ 3/13 Test  #3: collection_rules .................   Passed    0.00 sec
+      Start  4: certified_variants
+ 4/13 Test  #4: certified_variants ...............   Passed    1.11 sec
+      Start  5: certified_rules
+ 5/13 Test  #5: certified_rules ..................   Passed    0.01 sec
+      Start  6: expert_generation
+ 6/13 Test  #6: expert_generation ................   Passed    0.36 sec
+      Start  7: complex_generation
+ 7/13 Test  #7: complex_generation ...............   Passed    0.04 sec
+      Start  8: concurrent_stress
+ 8/13 Test  #8: concurrent_stress ................   Passed    0.05 sec
+      Start  9: touch_direction
+ 9/13 Test  #9: touch_direction ..................   Passed    0.00 sec
+      Start 10: editor_rules
+10/13 Test #10: editor_rules .....................   Passed    0.01 sec
+      Start 11: game_rules
+11/13 Test #11: game_rules .......................   Passed    0.00 sec
+      Start 12: session_rules
+12/13 Test #12: session_rules ....................   Passed    0.00 sec
+      Start 13: audio_synthesis
+13/13 Test #13: audio_synthesis ..................   Passed    0.09 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   1.69 sec

@@ -1,0 +1,2 @@
+CFG entries: 200
+PE dependency closure: 37

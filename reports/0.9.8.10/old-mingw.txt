@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/soko910/Sokoban-0.9.8.10/ci/windows-deps.py", line 59, in <module>
+    a=argparse.ArgumentParser(); a.add_argument('root',type=P); a.add_argument('--search',type=P,action='append',default=[]); a.add_argument('--copy',action='store_true'); a.add_argument('--cfg',action='store_true'); x=a.parse_args(); resolve(x.root,x.search,x.copy,x.cfg)
+                                                                                                                                                                                                                                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/soko910/Sokoban-0.9.8.10/ci/windows-deps.py", line 56, in resolve
+    if missing:raise ValueError('Missing imports: '+', '.join(sorted(missing)))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Missing imports: libb2-1.dll, libbrotlidec.dll, libpcre2-16-0.dll, libz-1.dll, libzstd.dll
