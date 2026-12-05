@@ -13,7 +13,13 @@ python -m pip install 'aqtinstall==3.3.*'
 python -m aqt install-qt mac desktop "$version" clang_64 -m qtshadertools qtmultimedia -O "$work/host"
 find "$work/host" -name Qt6ShaderToolsToolsConfig.cmake | grep .
 find "$work/host" -name Qt6QmlConfig.cmake | grep .
-find "$work/host" -name qsb -type f | grep .
+qsb=$(find "$work/host" -name qsb -type f -print -quit)
+test -x "$qsb"
+"$qsb" --version
+# If the installed Qt host configuration references Quick3D, supply its host tools.
+if find "$work/host" -name 'Qt6Quick3DToolsConfig.cmake' | grep -q .; then
+ find "$work/host" -name balsam -type f | grep .
+fi
 git clone --depth 1 --branch "v$version" https://code.qt.io/qt/qt5.git "$work/source"
 (cd "$work/source" && perl init-repository --module-subset=qtbase,qtshadertools,qtdeclarative,qtmultimedia)
 mkdir -p "$work/build"; cd "$work/build"

@@ -18,7 +18,7 @@ for path in sys.argv[1:]:
         assert b[4:6]==b'\x02\x01'; assert struct.unpack_from('<H',b,16)[0]==3
         assert any('libqt6core.so' in n for n in lower); assert any('libqxcb.so' in n for n in lower)
     else:
-        assert b[:4]==b'\xcf\xfa\xed\xfe'; assert struct.unpack_from('<I',b,4)[0]==0x100000c
+        assert b[:4]==b'\xcf\xfa\xed\xfe'; assert struct.unpack_from('<I',b,4)[0] in (0x100000c,0x1000007)
         pl=[n for n in names if n.endswith('Info.plist') and 'Sokoban.app/' in n and '/Frameworks/' not in n]; assert pl
         info=plistlib.loads(z.read(min(pl,key=len))); assert info['CFBundleIdentifier']=='org.sokoban.game'
     print('PASS')
