@@ -1,14 +1,14 @@
-# Source in Git Bash. Preserve Python, Git and CMake, remove competing compiler paths.
-mingw=/c/msys64/mingw64/bin
-[[ -x "$mingw/g++.exe" ]] || return 1
-clean=''
-IFS=: read -ra entries <<< "$PATH"
-for entry in "${entries[@]}"; do
- case "${entry,,}" in *mingw*|*ucrt64*|*clang64*|*qt*/bin|*/msys64/usr/bin) continue;; esac
- clean="$clean:$entry"
-done
-export PATH="$mingw${clean}"
+# Source in native MSYS2 MINGW64 shell.
+[[ ${MSYSTEM:-} == MINGW64 ]] || { echo 'Expected MSYSTEM=MINGW64' >&2; return 1; }
+mingw=$(dirname "$(command -v g++)")
+[[ -x "$mingw/g++.exe" ]] || { echo "Missing compiler: $mingw" >&2; return 1; }
+export PATH="$mingw:/usr/bin:/c/Windows/System32:/c/Windows"
 export CC="$mingw/gcc.exe" CXX="$mingw/g++.exe"
+for tool in gcc g++ windres objdump cmake ninja python git perl; do command -v "$tool" || return 1; done
 [[ $(g++ -dumpmachine) == x86_64-w64-mingw32 ]] || return 1
-for tool in gcc g++ windres objdump; do [[ $(command -v "$tool") == "$mingw/"* ]] || return 1; done
-printf 'C:/msys64/mingw64/bin\n' >> "$GITHUB_PATH"
+g++ --version
+probe=$(mktemp -d)
+printf 'int main(){return 0;}\n' > "$probe/probe.cpp"
+g++ -std=c++20 "$probe/probe.cpp" -o "$probe/probe.exe" && "$probe/probe.exe" || return 1
+rm -rf "$probe"
+cygpath -m "$mingw" >> "$GITHUB_PATH"
