@@ -1,0 +1,101 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/soko11-address
+[  3%] Building CXX object CMakeFiles/benchmark.dir/tests/benchmark.cpp.o
+[  7%] Building CXX object CMakeFiles/threadcompat_test.dir/tests/threadcompat_test.cpp.o
+[ 10%] Linking CXX executable threadcompat_test
+[ 10%] Built target threadcompat_test
+[ 14%] Building CXX object CMakeFiles/budget_test.dir/tests/budget_test.cpp.o
+[ 17%] Linking CXX executable benchmark
+[ 17%] Built target benchmark
+[ 21%] Building CXX object CMakeFiles/collection_test.dir/tests/collection_test.cpp.o
+[ 25%] Linking CXX executable budget_test
+[ 25%] Built target budget_test
+[ 28%] Building CXX object CMakeFiles/variant_test.dir/tests/variant_test.cpp.o
+[ 32%] Linking CXX executable collection_test
+[ 32%] Built target collection_test
+[ 35%] Building CXX object CMakeFiles/certified_test.dir/tests/certified_test.cpp.o
+[ 39%] Linking CXX executable variant_test
+[ 39%] Built target variant_test
+[ 42%] Building CXX object CMakeFiles/expert_test.dir/tests/expert_test.cpp.o
+[ 46%] Linking CXX executable certified_test
+[ 46%] Built target certified_test
+[ 50%] Building CXX object CMakeFiles/complex_test.dir/tests/complex_test.cpp.o
+[ 53%] Linking CXX executable complex_test
+[ 53%] Built target complex_test
+[ 57%] Building CXX object CMakeFiles/stress_test.dir/tests/stress_test.cpp.o
+[ 60%] Linking CXX executable expert_test
+[ 60%] Built target expert_test
+[ 64%] Building CXX object CMakeFiles/touch_test.dir/tests/touch_test.cpp.o
+[ 67%] Linking CXX executable touch_test
+[ 67%] Built target touch_test
+[ 71%] Building CXX object CMakeFiles/editor_test.dir/tests/editor_test.cpp.o
+gmake[2]: *** [CMakeFiles/stress_test.dir/build.make:79: CMakeFiles/stress_test.dir/tests/stress_test.cpp.o] Terminated
+gmake[1]: *** [CMakeFiles/Makefile2:1306: CMakeFiles/stress_test.dir/all] Terminated
+gmake[2]: *** [CMakeFiles/editor_test.dir/build.make:79: CMakeFiles/editor_test.dir/tests/editor_test.cpp.o] Terminated
+gmake: *** [Makefile:101: all] Terminated
+[  7%] Built target benchmark
+[ 14%] Built target threadcompat_test
+[ 21%] Built target budget_test
+[ 28%] Built target collection_test
+[ 35%] Built target certified_test
+[ 42%] Built target variant_test
+[ 50%] Built target complex_test
+[ 57%] Built target expert_test
+[ 60%] Building CXX object CMakeFiles/stress_test.dir/tests/stress_test.cpp.o
+[ 67%] Built target touch_test
+[ 71%] Building CXX object CMakeFiles/editor_test.dir/tests/editor_test.cpp.o
+[ 75%] Linking CXX executable editor_test
+[ 75%] Built target editor_test
+[ 78%] Building CXX object CMakeFiles/game_test.dir/tests/game_test.cpp.o
+[ 82%] Linking CXX executable stress_test
+[ 82%] Built target stress_test
+[ 85%] Building CXX object CMakeFiles/session_test.dir/tests/session_test.cpp.o
+[ 89%] Linking CXX executable game_test
+[ 89%] Built target game_test
+[ 92%] Building CXX object CMakeFiles/audio_test.dir/tests/audio_test.cpp.o
+[ 96%] Linking CXX executable session_test
+[ 96%] Built target session_test
+[100%] Linking CXX executable audio_test
+[100%] Built target audio_test
+Internal ctest changing into directory: /tmp/soko11-address
+Test project /tmp/soko11-address
+      Start  1: threadcompat_rules
+ 1/13 Test  #1: threadcompat_rules ...............   Passed    0.06 sec
+      Start  2: search_budget
+ 2/13 Test  #2: search_budget ....................   Passed    0.02 sec
+      Start  3: collection_rules
+ 3/13 Test  #3: collection_rules .................   Passed    0.01 sec
+      Start  4: certified_variants
+ 4/13 Test  #4: certified_variants ...............   Passed    5.69 sec
+      Start  5: certified_rules
+ 5/13 Test  #5: certified_rules ..................   Passed    0.05 sec
+      Start  6: expert_generation
+ 6/13 Test  #6: expert_generation ................   Passed    1.24 sec
+      Start  7: complex_generation
+ 7/13 Test  #7: complex_generation ...............   Passed    0.28 sec
+      Start  8: concurrent_stress
+ 8/13 Test  #8: concurrent_stress ................   Passed    0.10 sec
+      Start  9: touch_direction
+ 9/13 Test  #9: touch_direction ..................   Passed    0.01 sec
+      Start 10: editor_rules
+10/13 Test #10: editor_rules .....................   Passed    0.03 sec
+      Start 11: game_rules
+11/13 Test #11: game_rules .......................   Passed    0.02 sec
+      Start 12: session_rules
+12/13 Test #12: session_rules ....................   Passed    0.01 sec
+      Start 13: audio_synthesis
+13/13 Test #13: audio_synthesis ..................   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   7.64 sec
