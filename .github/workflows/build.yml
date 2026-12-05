@@ -1,4 +1,4 @@
-name: Sokoban 0.9.8.8 - Qt 6.11 build
+name: Sokoban 0.9.8.9 - Qt 6.11 build
 on: [push, pull_request, workflow_dispatch]
 jobs:
   ci-scripts:
@@ -17,7 +17,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.9 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - run: cmake -S . -B core -DSOKOBAN_CORE_ONLY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=${{ matrix.sanitizer }} -g"
       - run: cmake --build core --parallel 2
@@ -41,7 +41,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.9 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
@@ -54,24 +54,23 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
-          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-ninja
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-ninja mingw-w64-x86_64-cmake mingw-w64-x86_64-python git perl
       - if: runner.os == 'Windows'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/qt-source-${{ matrix.arch == 'win64_mingw' && 'mingw' || 'windows' }}/sdk
           key: qt-6.11.2-${{ matrix.arch }}-${{ runner.os }}-${{ hashFiles('ci/build-qt-source.sh', 'ci/cache-sdk.py', 'ci/mingw-env.sh') }}
           restore-keys: qt-6.11.2-${{ matrix.arch }}-${{ runner.os }}-
-      - if: runner.os == 'Windows'
-        id: sdk
-        shell: bash
+      - if: matrix.arch == 'win64_mingw'
+        shell: msys2 {0}
         run: |
-          if [[ "${{ matrix.arch }}" == win64_mingw ]]; then
-            source ci/mingw-env.sh
-            echo "C:/msys64/mingw64/bin" >> "$GITHUB_PATH"
-            bash ci/build-qt-source.sh mingw
-          else
-            bash ci/select-qt.sh windows desktop win64_msvc2022_64 || bash ci/build-qt-source.sh windows
-          fi
+          set -Eeuo pipefail
+          trap 'echo "ERROR line $LINENO: $BASH_COMMAND" >&2' ERR
+          source ci/mingw-env.sh
+          bash ci/build-qt-source.sh mingw
+      - if: matrix.arch == 'win64_msvc2022_64'
+        shell: bash
+        run: bash ci/select-qt.sh windows desktop win64_msvc2022_64 || bash ci/build-qt-source.sh windows
       - if: runner.os != 'Windows'
         uses: jurplel/install-qt-action@v4
         with:
@@ -87,7 +86,12 @@ jobs:
       - if: matrix.arch != 'win64_mingw'
         run: cmake -S . -B build -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
       - if: matrix.arch == 'win64_mingw'
-        run: cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=g++ -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+        shell: msys2 {0}
+        run: |
+          set -Eeuo pipefail
+          source ci/mingw-env.sh
+          export PATH="$(cygpath -u "$QT_ROOT_DIR")/bin:$PATH"
+          cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER="$(cygpath -m "$CXX")" -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR" -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
       - if: runner.os == 'Linux'
         run: xvfb-run -a ctest --test-dir build -C Release --output-on-failure
@@ -110,7 +114,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.9 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-java@v4
         with:
@@ -120,6 +124,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'aqtinstall==3.3.*'
+      - run: bash ci/check-android-source.sh
       - run: bash ci/android-sdk.sh
         env:
           ANDROID_TOOLS_SHA256: ${{ vars.ANDROID_TOOLS_SHA256 }}
@@ -133,7 +138,7 @@ jobs:
           restore-keys: qt-6.11.2-android-ndk27-
       - id: sdk
         run: bash ci/select-qt.sh linux android android_arm64_v8a || bash ci/build-qt-source.sh android
-      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Ninja -DQT_HOST_PATH="$QT_HOST_PATH" -DANDROID_SDK_ROOT="$ANDROID_HOME" -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release'
+      - run: '"$QT_ROOT_DIR/bin/qt-cmake" -S . -B build -G Ninja -DQT_HOST_PATH="$QT_HOST_PATH" -DANDROID_PLATFORM=android-35 -DANDROID_SDK_PLATFORM=android-35 -DQT_ANDROID_TARGET_SDK_VERSION=35 -DANDROID_SDK_ROOT="$ANDROID_HOME" -DANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018" -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release'
       - run: cmake --build build --target apk
       - run: cmake --build build --target aab
       - run: bash ci/package-android.sh
@@ -159,7 +164,7 @@ jobs:
       - shell: bash
         run: |
           git rev-parse HEAD
-          grep "project(Sokoban VERSION 0.9.8.8 " CMakeLists.txt
+          grep "project(Sokoban VERSION 0.9.8.9 " CMakeLists.txt
           git log -1 --format=%s -- .github/workflows/build.yml
       - uses: actions/setup-python@v5
         with:
