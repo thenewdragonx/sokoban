@@ -7,7 +7,7 @@ test -n "$qtcore"
 lipo "$qtcore" -verify_arch arm64 x86_64
 cmake -S . -B universal -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
 cmake --build universal --config Release --parallel 3
-cpack --config universal/CPackConfig.cmake -C Release -B universal-packages
+bash ci/package-macos.sh universal universal-packages
 lipo universal/Sokoban.app/Contents/MacOS/Sokoban -verify_arch arm64 x86_64
 
 # Verify all Mach-O files in the packaged application, including plugins.

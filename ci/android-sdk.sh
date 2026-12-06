@@ -15,7 +15,7 @@ fi
 set +o pipefail
 yes | "$manager" --sdk_root="$sdk" --licenses
 set -o pipefail
-"$manager" --sdk_root="$sdk" --install 'platforms;android-35' 'ndk;27.2.12479018' 'build-tools;35.0.0' platform-tools
+"$manager" --sdk_root="$sdk" --install 'platforms;android-35' 'platforms;android-36' 'ndk;27.2.12479018' 'build-tools;35.0.0' platform-tools
 test -f "$sdk/ndk/27.2.12479018/source.properties"
 printf 'ANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\nANDROID_NDK_ROOT=%s\n' "$sdk" "$sdk" "$sdk/ndk/27.2.12479018" >> "$GITHUB_ENV"
 printf '%s\n' "$(dirname "$manager")" >> "$GITHUB_PATH"

@@ -12,5 +12,13 @@ def inventory():
 if sys.argv[1]=='save':
     data=inventory(); assert data; manifest.write_text(json.dumps(data,sort_keys=True))
 elif sys.argv[1]=='verify':
-    assert manifest.is_file() and json.loads(manifest.read_text())==inventory(), 'SDK cache mismatch'
+    if not manifest.is_file(): raise SystemExit('SDK cache manifest missing')
+    expected=json.loads(manifest.read_text()); actual=inventory()
+    missing=sorted(expected.keys()-actual.keys()); extra=sorted(actual.keys()-expected.keys())
+    changed=sorted(k for k in expected.keys() & actual.keys() if expected[k]!=actual[k])
+    if not expected or missing or extra or changed:
+        for label, items in [('missing',missing),('extra',extra),('changed',changed)]:
+            print(f'{label}: {len(items)}', *items[:20], sep='\n', file=sys.stderr)
+        raise SystemExit('SDK cache mismatch')
+    print(f'SDK cache verified: {len(actual)} entries')
 else: raise SystemExit(2)
