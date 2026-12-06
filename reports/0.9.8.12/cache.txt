@@ -1,0 +1,7 @@
+SDK cache verified: 2 entries
+missing: 0
+extra: 0
+changed: 1
+a
+SDK cache mismatch
+cache mutation rejected
